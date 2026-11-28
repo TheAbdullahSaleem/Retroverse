@@ -47,7 +47,7 @@ npx serve .
 ```
 index.html   the whole page
 styles.css   all the styling
-script.js    boot screen, clock, CRT toggle, idea machine, pixel icons
+script.js    boot screen, sounds, idea machine, stickers, pixel icons
 favicon.svg  the little "h" tile
 references/  the moodboard the design started from
 ```
@@ -61,8 +61,12 @@ references/  the moodboard the design started from
 ## Little extras
 
 - The boot screen plays once per visit. Press any key to skip it.
-- The CRT checkbox in the menu bar adds scanlines and a bit of flicker.
-- Press "Insert coin" in the ideas section if you're stuck on what to build.
+- Buttons, cartridges and the FAQ make little square-wave bleeps. The SND checkbox in the menu bar turns them off.
+- The CRT checkbox adds scanlines and a bit of flicker.
+- The stickers next to the computer can be dragged around.
+- Click a cartridge to blow the dust off it.
+- "Insert coin" takes a normal modern app and drops it into an old era, like "a to-do list on a pager that only shows numbers".
+- The visit counter in the footer only counts your own visits, stored in your browser.
 - Try the Konami code.
 
 Made by teenagers, for teenagers, with [Hack Club](https://hackclub.com). Be kind, rewind.

@@ -41,6 +41,9 @@
       <button class="crt-toggle" id="crtToggle" type="button" aria-pressed="false">
         <span class="crt-toggle__box" aria-hidden="true"></span> CRT
       </button>
+      <button class="crt-toggle" id="sndToggle" type="button" aria-pressed="true">
+        <span class="crt-toggle__box" aria-hidden="true"></span> SND
+      </button>
       <span class="menubar__clock" id="clock">--:--</span>
       <a class="btn btn--small" href="#" data-rsvp>RSVP</a>
     </div>
@@ -58,7 +61,7 @@
 
       <div class="hero__copy">
         <p class="eyebrow"><span class="blink">●</span> A Hack Club YSWS · Now recording</p>
-        <h1 class="title" data-text="Retroverse">Retroverse</h1>
+        <h1 class="title" aria-label="Retroverse"><span aria-hidden="true">R</span><span aria-hidden="true">e</span><span aria-hidden="true">t</span><span aria-hidden="true">r</span><span aria-hidden="true">o</span><span aria-hidden="true">v</span><span aria-hidden="true">e</span><span aria-hidden="true">r</span><span aria-hidden="true">s</span><span aria-hidden="true">e</span></h1>
         <p class="hero__tag">Build something retro.<br /><em>Get something retro.</em></p>
         <p class="hero__lede">
           Make a project that looks, sounds or runs like it fell out of 1987: a pixel game,
@@ -76,6 +79,7 @@
       </div>
 
       <div class="hero__art">
+        <p class="drag-hint" aria-hidden="true">psst, the stickers move ↓</p>
         <svg class="computer" viewBox="0 0 420 400" role="img" aria-label="A beige retro computer with a typing cursor on screen">
           <defs>
             <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
@@ -252,13 +256,13 @@
       <div class="section__head reveal">
         <p class="label">Stuck on what to build?</p>
         <h2>Pick a <span class="hl hl--indigo">cartridge.</span></h2>
-        <p class="section__sub">Starting points, not rules. Mix eras, break genres, make it weird.</p>
+        <p class="section__sub">Real things people built on old machines. Click a cartridge to blow the dust off, or let the machine below remix a modern app into an old one.</p>
       </div>
 
       <div class="machine reveal">
         <div class="machine__screen">
-          <span class="machine__k">The idea-o-matic says: build</span>
-          <p class="machine__out" id="ideaOut" aria-live="polite">a pixel platformer that only uses 4 colours.</p>
+          <span class="machine__k" id="ideaYear">It's 1983. Build:</span>
+          <p class="machine__out" id="ideaOut" aria-live="polite">a weather app on a green-phosphor terminal.</p>
         </div>
         <button class="btn btn--primary btn--big machine__btn" id="ideaBtn" type="button">
           <span class="coin" aria-hidden="true"></span> Insert coin
@@ -266,38 +270,38 @@
       </div>
 
       <div class="carts">
-        <article class="cart reveal" style="--c: var(--orange)">
-          <div class="cart__label"><span class="cart__era">8-BIT · '85</span><h3>Pixel platformer</h3></div>
-          <p>Tiny sprites, four colours, one jump button. Make it hard enough that people swear at it.</p>
-        </article>
-        <article class="cart cart--dark reveal" style="--c: var(--pink)">
-          <div class="cart__label"><span class="cart__era">TEXT MODE · '79</span><h3>Terminal adventure</h3></div>
-          <p>&gt; GO NORTH. A text adventure, a roguelike or a BBS you can actually dial into.</p>
-        </article>
-        <article class="cart cart--dark reveal" style="--c: var(--indigo)">
-          <div class="cart__label"><span class="cart__era">WEB 1.0 · '97</span><h3>GeoCities homepage</h3></div>
-          <p>Under-construction GIFs, a guestbook, a hit counter, a MIDI that autoplays. Go all in.</p>
-        </article>
-        <article class="cart reveal" style="--c: var(--yellow)">
-          <div class="cart__label"><span class="cart__era">SOUND · '89</span><h3>Chiptune synth</h3></div>
-          <p>Square waves, noise channels and arpeggios. A tracker, a drum machine or a keyboard.</p>
-        </article>
-        <article class="cart reveal" style="--c: var(--pink-light)">
-          <div class="cart__label"><span class="cart__era">GUI · '84</span><h3>Desktop in a browser</h3></div>
-          <p>Draggable windows, desktop icons, a working trash can. Bonus points for the startup chime.</p>
-        </article>
-        <article class="cart reveal" style="--c: var(--orange)">
-          <div class="cart__label"><span class="cart__era">HARDWARE · '82</span><h3>Old-soul gadget</h3></div>
-          <p>A macropad with clicky keys, a Bluetooth speaker in a cassette, a pocket handheld you soldered yourself.</p>
-        </article>
-        <article class="cart cart--dark reveal" style="--c: var(--indigo)">
-          <div class="cart__label"><span class="cart__era">Y2K · '99</span><h3>Millennium bug</h3></div>
-          <p>Chrome bubbles, translucent plastic, MSN status energy. The future as 1999 imagined it.</p>
-        </article>
-        <article class="cart cart--blank reveal" style="--c: var(--cream-2)">
-          <div class="cart__label"><span class="cart__era">??? · '??</span><h3>Your own thing</h3></div>
-          <p>A fantasy console, an emulator, a fake OS. If it smells like a dusty attic, it counts.</p>
-        </article>
+        <button class="cart reveal" type="button" style="--c: var(--orange)" data-name="Text adventure">
+          <span class="cart__label"><span class="cart__era">TEXT MODE · 1979</span><span class="cart__name">Text adventure</span></span>
+          <span class="cart__desc">YOU ARE IN A DARK ROOM. Write interactive fiction with a two-word parser, like the games that shipped on floppy disks with a printed map.</span>
+        </button>
+        <button class="cart cart--dark reveal" type="button" style="--c: var(--pink)" data-name="Dial-up bulletin board">
+          <span class="cart__label"><span class="cart__era">BBS · 1984</span><span class="cart__name">Dial-up bulletin board</span></span>
+          <span class="cart__desc">A message board people "dial into" from a terminal, with ANSI art menus, a sysop chat and door games.</span>
+        </button>
+        <button class="cart cart--dark reveal" type="button" style="--c: var(--indigo)" data-name="Paint program">
+          <span class="cart__label"><span class="cart__era">1-BIT · 1984</span><span class="cart__name">Paint program</span></span>
+          <span class="cart__desc">Black-and-white pixels, dithered fill patterns, a lasso and a fat-bits zoom. MacPaint energy, your rules.</span>
+        </button>
+        <button class="cart reveal" type="button" style="--c: var(--yellow)" data-name="Chiptune tracker">
+          <span class="cart__label"><span class="cart__era">SOUND CHIP · 1987</span><span class="cart__name">Chiptune tracker</span></span>
+          <span class="cart__desc">Four channels, square waves and a noise drum. Write music by typing hex numbers into columns, like the demoscene did.</span>
+        </button>
+        <button class="cart reveal" type="button" style="--c: var(--pink-light)" data-name="Desktop in a browser">
+          <span class="cart__label"><span class="cart__era">WINDOWS 3.1 · 1992</span><span class="cart__name">Desktop in a browser</span></span>
+          <span class="cart__desc">Program Manager, grey 3D buttons, a working calculator and a fake "General Protection Fault" when it all goes wrong.</span>
+        </button>
+        <button class="cart reveal" type="button" style="--c: var(--orange)" data-name="Virtual pet">
+          <span class="cart__label"><span class="cart__era">LCD · 1996</span><span class="cart__name">Virtual pet</span></span>
+          <span class="cart__desc">A pixel creature on a keychain screen that gets hungry, gets sick and absolutely needs feeding during class.</span>
+        </button>
+        <button class="cart cart--dark reveal" type="button" style="--c: var(--indigo)" data-name="Personal homepage">
+          <span class="cart__label"><span class="cart__era">WEB 1.0 · 1997</span><span class="cart__name">Personal homepage</span></span>
+          <span class="cart__desc">Tiled backgrounds, a guestbook, a webring, an under-construction GIF and a MIDI that plays the moment it loads.</span>
+        </button>
+        <button class="cart cart--dark reveal" type="button" style="--c: var(--pink)" data-name="Pocket gadget">
+          <span class="cart__label"><span class="cart__era">HARDWARE · 1979</span><span class="cart__name">Pocket gadget</span></span>
+          <span class="cart__desc">Solder something with old soul: a cassette-shaped speaker, a four-button handheld, a clicky macropad with a rotary dial.</span>
+        </button>
       </div>
     </section>
 
@@ -411,6 +415,17 @@
   </main>
 
   <footer class="footer">
+    <div class="webring">
+      <span class="badge badge--a">BEST VIEWED<br/>800×600</span>
+      <span class="badge badge--b">MADE WITH<br/>NOTEPAD</span>
+      <span class="badge badge--c">Y2K<br/>COMPLIANT</span>
+      <span class="badge badge--d">HACK<br/>CLUB</span>
+      <span class="badge badge--e">NO<br/>FRAMES</span>
+      <span class="counter" aria-label="Your visit count">
+        <span class="counter__k">your visits</span>
+        <span class="counter__digits" id="visits">0000</span>
+      </span>
+    </div>
     <div class="footer__row">
       <p>Retroverse is a <a href="https://hackclub.com/" target="_blank" rel="noopener">Hack Club</a> You Ship, We Ship program.</p>
       <p class="footer__px">Be kind, rewind. ◀◀</p>
