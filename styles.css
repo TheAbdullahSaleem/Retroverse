@@ -23,7 +23,7 @@
   --f-crt: "VT323", ui-monospace, monospace;
 
   --bar-h: 56px;
-  --max: 1120px;
+  --max: 1200px;
   --pad: 20px;
 }
 
@@ -514,10 +514,27 @@ main { overflow-x: hidden; }
   .topbar__right > .toggle { display: inline-flex; }
   .menu-btn, .menu-panel { display: none !important; }
 
-  .cover { padding-top: 110px; padding-bottom: 80px; }
-  .cover__grid { grid-template-columns: 1.05fr 1fr; align-items: center; gap: 56px; }
-  .cover__title { font-size: clamp(64px, 6.8vw, 100px); }
+  /* line the top bar up with the page content */
+  .topbar { padding-left: max(var(--pad), calc((100% - var(--max)) / 2 + var(--pad))); padding-right: max(var(--pad), calc((100% - var(--max)) / 2 + var(--pad))); }
+
+  /* the cover fills the first screen */
+  .cover {
+    min-height: calc(100vh - var(--bar-h));
+    display: flex; flex-direction: column; justify-content: center;
+    padding-top: 90px; padding-bottom: 64px;
+  }
+  .cover__grid { grid-template-columns: 1.2fr 1fr; align-items: center; gap: 56px; }
+  .cover__title { font-size: clamp(64px, 7vw, 104px); }
   .cover__art { padding-top: 40px; }
+  .computer-btn { max-width: 520px; }
+
+  /* hover states, since a mouse can hover */
+  .key:hover { filter: brightness(1.05); }
+  .textlink:hover, .faq summary:hover, .footer a:hover { color: var(--red); }
+  .item { transition: transform .15s ease; }
+  .item:hover { transform: translateY(-3px); }
+  .computer-btn:hover .computer { transform: rotate(-1deg); }
+  .computer { transition: transform .2s ease; }
   .pen--computer { position: absolute; top: -18px; left: 4px; margin: 0; }
   .pen--free { position: absolute; margin: 0; }
   .cover__copy { position: relative; }
@@ -529,13 +546,28 @@ main { overflow-x: hidden; }
   .steps { grid-template-columns: repeat(3, 1fr); gap: 40px; }
   .step__fig { max-width: 240px; padding: 14px 24px; }
   .disks { grid-template-columns: repeat(4, 1fr); }
-  .catalog { grid-template-columns: repeat(6, 1fr); }
-  .item h3 { font-size: 16px; }
+  .catalog { grid-template-columns: repeat(3, 1fr); gap: 22px; }
   .faq { columns: 2; column-gap: 56px; }
   .faq details { break-inside: avoid; }
   .card h2 { padding-right: 110px; }
   .stamp { font-size: 11px; padding: 10px 10px; top: 24px; right: 24px; }
-  .coffee { width: 230px; height: 230px; right: 4%; top: 30px; bottom: auto; }
+  .coffee { width: 220px; height: 220px; left: 52%; bottom: -60px; right: auto; }
+}
+
+@media (min-width: 1200px) {
+  .catalog { grid-template-columns: repeat(6, 1fr); }
+  .item h3 { font-size: 16px; }
+}
+
+/* big monitors: use more of the screen and scale up a bit */
+@media (min-width: 1600px) {
+  :root { --max: 1360px; --pad: 40px; }
+  body { font-size: 19px; }
+  .cover__title { font-size: 112px; }
+  .cover__tag { font-size: 32px; }
+  .computer-btn { max-width: 600px; }
+  .chapter__head h2 { font-size: 50px; }
+  .lead { font-size: 25px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
