@@ -2,14 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Retroverse — Build something retro, get something retro</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Retroverse: build something retro, get something retro</title>
   <meta name="description" content="Retroverse is a Hack Club You Ship, We Ship. Build a project that feels like it fell out of another decade, ship it, and trade your hours for real retro gear." />
   <meta name="theme-color" content="#f6ecd2" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Retroverse: a Hack Club YSWS" />
+  <meta property="og:description" content="Build something retro. Get something retro. Ship a project with old soul and trade your hours for real retro gear." />
+  <meta property="og:image" content="og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&family=Silkscreen&family=VT323&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,400;0,500;0,700;0,800;0,900;1,500&family=Silkscreen&family=VT323&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -18,7 +23,7 @@
   <!-- ============ BOOT SCREEN ============ -->
   <div class="boot" id="boot" aria-hidden="true">
     <pre class="boot__text" id="bootText"></pre>
-    <div class="boot__skip">press any key</div>
+    <div class="boot__skip" id="bootSkip">press any key</div>
   </div>
 
   <div class="crt-overlay" aria-hidden="true"></div>
@@ -26,10 +31,11 @@
 
   <!-- ============ MENU BAR ============ -->
   <header class="menubar">
-    <a class="menubar__brand" href="#top" aria-label="Retroverse home">
-      <span class="logo-tile">h</span>
-      <span>Retroverse</span>
+    <a class="menubar__brand" href="#top" aria-label="Retroverse, back to top">
+      <span class="logo-tile" aria-hidden="true">h</span>
+      <span class="menubar__name">Retroverse</span>
     </a>
+
     <nav class="menubar__nav" aria-label="Main">
       <a href="#about">About</a>
       <a href="#how">How it works</a>
@@ -37,20 +43,32 @@
       <a href="#shop">Shop</a>
       <a href="#faq">FAQ</a>
     </nav>
+
     <div class="menubar__right">
-      <button class="crt-toggle" id="crtToggle" type="button" aria-pressed="false">
-        <span class="crt-toggle__box" aria-hidden="true"></span> CRT
-      </button>
-      <button class="crt-toggle" id="sndToggle" type="button" aria-pressed="true">
-        <span class="crt-toggle__box" aria-hidden="true"></span> SND
-      </button>
+      <button class="check" type="button" data-toggle="crt" aria-pressed="false"><span class="check__box" aria-hidden="true"></span>CRT</button>
+      <button class="check" type="button" data-toggle="snd" aria-pressed="true"><span class="check__box" aria-hidden="true"></span>SND</button>
       <span class="menubar__clock" id="clock">--:--</span>
-      <a class="btn btn--small" href="#" data-rsvp>RSVP</a>
+      <a class="btn btn--small btn--primary" href="#" data-rsvp>RSVP</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <div class="menu-panel" id="menuPanel" hidden>
+      <a href="#about">About</a>
+      <a href="#how">How it works</a>
+      <a href="#ideas">Ideas</a>
+      <a href="#shop">Shop</a>
+      <a href="#faq">FAQ</a>
+      <hr />
+      <button class="check" type="button" data-toggle="crt" aria-pressed="false"><span class="check__box" aria-hidden="true"></span>CRT mode</button>
+      <button class="check" type="button" data-toggle="snd" aria-pressed="true"><span class="check__box" aria-hidden="true"></span>Sound</button>
+      <button class="menu-panel__term" type="button" data-open-terminal>&gt;_ Open terminal</button>
     </div>
   </header>
 
   <a class="hc-flag" href="https://hackclub.com/" aria-label="Hack Club">
-    <img src="https://assets.hackclub.com/flag-orpheus-top.svg" alt="Hack Club" width="140" />
+    <img src="https://assets.hackclub.com/flag-orpheus-top.svg" alt="Hack Club" width="140" height="70" />
   </a>
 
   <main id="top">
@@ -60,83 +78,86 @@
       <div class="hero__stripes" aria-hidden="true"><i></i><i></i><i></i></div>
 
       <div class="hero__copy">
-        <p class="eyebrow"><span class="blink">●</span> A Hack Club YSWS · Now recording</p>
+        <p class="eyebrow"><span class="blink" aria-hidden="true">●</span> A Hack Club YSWS · Now recording</p>
         <h1 class="title" aria-label="Retroverse"><span aria-hidden="true">R</span><span aria-hidden="true">e</span><span aria-hidden="true">t</span><span aria-hidden="true">r</span><span aria-hidden="true">o</span><span aria-hidden="true">v</span><span aria-hidden="true">e</span><span aria-hidden="true">r</span><span aria-hidden="true">s</span><span aria-hidden="true">e</span></h1>
         <p class="hero__tag">Build something retro.<br /><em>Get something retro.</em></p>
         <p class="hero__lede">
-          Make a project that looks, sounds or runs like it fell out of 1987: a pixel game,
-          a terminal toy, a GeoCities homepage, a chiptune synth. Ship it, earn
+          Make a project that looks, sounds or runs like it fell out of 1987: a text adventure,
+          a BBS, a chiptune tracker, a GeoCities homepage. Ship it, earn
           <strong>tapes</strong>, and spend them on real retro gear.
         </p>
         <div class="hero__ctas">
-          <a class="btn btn--primary btn--big" href="#" data-rsvp>
+          <a class="btn btn--primary btn--big btn--ring" href="#" data-rsvp>
             <span>RSVP now</span>
-            <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3 2h2v2h2v2h2v2h-2v2h-2v2h-2zM9 6h2v4h-2z" fill="currentColor"/></svg>
+            <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M4 2h2v2h2v2h2v2h-2v2h-2v2h-2zM10 6h2v4h-2z" fill="currentColor"/></svg>
           </a>
           <a class="btn btn--big" href="#how">How it works</a>
         </div>
-        <p class="hero__fine">Free · For teens 13–18 · Any skill level</p>
+        <p class="hero__fine">Free · Teens 13–18 · Any skill level</p>
       </div>
 
-      <div class="hero__art">
-        <p class="drag-hint" aria-hidden="true">psst, the stickers move ↓</p>
-        <svg class="computer" viewBox="0 0 420 400" role="img" aria-label="A beige retro computer with a typing cursor on screen">
-          <defs>
-            <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
-              <rect width="4" height="2" fill="rgba(255,255,255,0.05)" />
-            </pattern>
-            <pattern id="dither" width="4" height="4" patternUnits="userSpaceOnUse">
-              <rect width="2" height="2" fill="#161210" />
-              <rect x="2" y="2" width="2" height="2" fill="#161210" />
-            </pattern>
-          </defs>
+      <div class="hero__art" id="heroArt" data-era="1999">
+        <button class="computer-btn" type="button" data-open-terminal aria-label="Open the Retroverse terminal">
+          <svg class="computer" viewBox="0 0 420 400" aria-hidden="true">
+            <defs>
+              <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+                <rect width="4" height="2" fill="rgba(255,255,255,0.05)" />
+              </pattern>
+              <pattern id="dither" width="4" height="4" patternUnits="userSpaceOnUse">
+                <rect width="2" height="2" fill="#161210" />
+                <rect x="2" y="2" width="2" height="2" fill="#161210" />
+              </pattern>
+            </defs>
 
-          <!-- hard shadow -->
-          <rect x="72" y="34" width="290" height="236" rx="20" fill="#161210" />
-          <rect x="52" y="300" width="330" height="70" rx="10" fill="#161210" transform="translate(10 10)"/>
+            <rect x="72" y="34" width="290" height="236" rx="20" fill="#161210" />
+            <rect x="62" y="310" width="330" height="70" rx="10" fill="#161210" />
 
-          <!-- monitor -->
-          <rect x="62" y="24" width="290" height="236" rx="20" fill="#fbf4e2" stroke="#161210" stroke-width="5" />
-          <rect x="88" y="48" width="238" height="166" rx="14" fill="#161210" />
-          <rect x="100" y="60" width="214" height="142" rx="10" fill="#241c52" />
-          <rect x="100" y="60" width="214" height="142" rx="10" fill="url(#scan)" />
-          <path d="M112 70 q40 -6 80 0" stroke="rgba(255,255,255,0.18)" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <rect x="62" y="24" width="290" height="236" rx="20" fill="#fbf4e2" stroke="#161210" stroke-width="5" />
+            <rect x="88" y="48" width="238" height="166" rx="14" fill="#161210" />
+            <rect class="scr-bg" x="100" y="60" width="214" height="142" rx="10" />
+            <rect x="100" y="60" width="214" height="142" rx="10" fill="url(#scan)" />
+            <path d="M112 70 q40 -6 80 0" stroke="rgba(255,255,255,0.18)" stroke-width="6" fill="none" stroke-linecap="round"/>
 
-          <g class="screen-text" font-family="VT323, monospace" font-size="19" fill="#ffe14d">
-            <text x="114" y="92">RETROVERSE OS v1.0</text>
-            <text x="114" y="114" fill="#f7a3c3">(c) 198X HACK CLUB</text>
-            <text x="114" y="146" id="screenLine1">&gt; </text>
-            <text x="114" y="168" id="screenLine2"></text>
-            <rect id="cursor" x="130" y="133" width="10" height="16" fill="#ffe14d" />
-          </g>
+            <g font-family="VT323, monospace" font-size="19">
+              <text class="scr-fg" x="114" y="92" id="scrHead">RETROVERSE 99</text>
+              <text class="scr-sub" x="114" y="114">(C) HACK CLUB</text>
+              <text class="scr-fg" x="114" y="146" id="screenLine1">&gt; </text>
+              <text class="scr-fg" x="114" y="168" id="screenLine2"></text>
+              <rect class="scr-fg cursor" id="cursor" x="130" y="133" width="10" height="16" />
+            </g>
 
-          <!-- monitor details -->
-          <rect x="226" y="228" width="92" height="10" rx="3" fill="#161210" />
-          <circle cx="98" cy="234" r="6" fill="#f5a50b" stroke="#161210" stroke-width="3" class="led" />
-          <g stroke="#161210" stroke-width="4" stroke-linecap="round">
-            <line x1="122" y1="228" x2="122" y2="242" />
-            <line x1="134" y1="228" x2="134" y2="242" />
-            <line x1="146" y1="228" x2="146" y2="242" />
-          </g>
+            <rect x="226" y="228" width="92" height="10" rx="3" fill="#161210" />
+            <circle cx="98" cy="234" r="6" fill="#f5a50b" stroke="#161210" stroke-width="3" class="led" />
+            <g stroke="#161210" stroke-width="4" stroke-linecap="round">
+              <line x1="122" y1="228" x2="122" y2="242" />
+              <line x1="134" y1="228" x2="134" y2="242" />
+              <line x1="146" y1="228" x2="146" y2="242" />
+            </g>
 
-          <!-- neck -->
-          <rect x="172" y="260" width="70" height="40" fill="url(#dither)" stroke="#161210" stroke-width="5" />
+            <rect x="172" y="260" width="70" height="40" fill="url(#dither)" stroke="#161210" stroke-width="5" />
 
-          <!-- keyboard -->
-          <rect x="52" y="300" width="330" height="70" rx="10" fill="#fbf4e2" stroke="#161210" stroke-width="5" />
-          <g fill="#fbf4e2" stroke="#161210" stroke-width="3">
-            <rect x="70" y="314" width="24" height="16" rx="3"/><rect x="100" y="314" width="24" height="16" rx="3"/><rect x="130" y="314" width="24" height="16" rx="3"/><rect x="160" y="314" width="24" height="16" rx="3"/><rect x="190" y="314" width="24" height="16" rx="3"/><rect x="220" y="314" width="24" height="16" rx="3"/><rect x="250" y="314" width="24" height="16" rx="3"/><rect x="280" y="314" width="24" height="16" rx="3"/>
-            <rect x="310" y="314" width="54" height="16" rx="3" fill="#f5a50b"/>
-            <rect x="70" y="338" width="40" height="16" rx="3"/><rect x="116" y="338" width="170" height="16" rx="3" fill="#ec3b78"/><rect x="292" y="338" width="24" height="16" rx="3"/><rect x="322" y="338" width="42" height="16" rx="3" fill="#3b2f9a"/>
-          </g>
+            <rect x="52" y="300" width="330" height="70" rx="10" fill="#fbf4e2" stroke="#161210" stroke-width="5" />
+            <g fill="#fbf4e2" stroke="#161210" stroke-width="3">
+              <rect x="70" y="314" width="24" height="16" rx="3"/><rect x="100" y="314" width="24" height="16" rx="3"/><rect x="130" y="314" width="24" height="16" rx="3"/><rect x="160" y="314" width="24" height="16" rx="3"/><rect x="190" y="314" width="24" height="16" rx="3"/><rect x="220" y="314" width="24" height="16" rx="3"/><rect x="250" y="314" width="24" height="16" rx="3"/><rect x="280" y="314" width="24" height="16" rx="3"/>
+              <rect x="310" y="314" width="54" height="16" rx="3" fill="#f5a50b"/>
+              <rect x="70" y="338" width="40" height="16" rx="3"/><rect x="116" y="338" width="170" height="16" rx="3" fill="#ec3b78"/><rect x="292" y="338" width="24" height="16" rx="3"/><rect x="322" y="338" width="42" height="16" rx="3" fill="#3b2f9a"/>
+            </g>
 
-          <!-- mouse + cord -->
-          <path d="M382 336 C 404 336, 404 300, 380 290 S 360 250, 352 240" fill="none" stroke="#161210" stroke-width="4" stroke-linecap="round"/>
-          <rect x="370" y="334" width="34" height="46" rx="14" fill="#fbf4e2" stroke="#161210" stroke-width="5" transform="rotate(8 387 357)"/>
-          <line x1="372" y1="352" x2="404" y2="356" stroke="#161210" stroke-width="4" />
-        </svg>
+            <path d="M382 336 C 404 336, 404 300, 380 290 S 360 250, 352 240" fill="none" stroke="#161210" stroke-width="4" stroke-linecap="round"/>
+            <rect x="370" y="334" width="34" height="46" rx="14" fill="#fbf4e2" stroke="#161210" stroke-width="5" transform="rotate(8 387 357)"/>
+            <line x1="372" y1="352" x2="404" y2="356" stroke="#161210" stroke-width="4" />
+          </svg>
+          <span class="computer-btn__hint">click the screen to type ↵</span>
+        </button>
 
-        <!-- floaty stickers -->
+        <div class="eras" role="group" aria-label="Pick a year for the screen">
+          <span class="eras__k">Year</span>
+          <button type="button" data-era="1977" aria-pressed="false">'77</button>
+          <button type="button" data-era="1984" aria-pressed="false">'84</button>
+          <button type="button" data-era="1992" aria-pressed="false">'92</button>
+          <button type="button" data-era="1999" aria-pressed="true">'99</button>
+        </div>
+
         <svg class="sticker sticker--floppy" viewBox="0 0 64 64" aria-hidden="true">
           <rect x="4" y="4" width="56" height="56" rx="4" fill="#3b2f9a" stroke="#161210" stroke-width="4"/>
           <rect x="16" y="4" width="30" height="20" fill="#d9d4c7" stroke="#161210" stroke-width="4"/>
@@ -164,8 +185,8 @@
     <!-- ============ MARQUEE ============ -->
     <div class="marquee" aria-hidden="true">
       <div class="marquee__track">
-        <span>Build something retro</span><b>★</b><span>Get something retro</span><b>★</b><span>Pixel games</span><b>★</b><span>Terminal toys</span><b>★</b><span>8-bit synths</span><b>★</b><span>GeoCities energy</span><b>★</b><span>Be kind, rewind</span><b>★</b>
-        <span>Build something retro</span><b>★</b><span>Get something retro</span><b>★</b><span>Pixel games</span><b>★</b><span>Terminal toys</span><b>★</b><span>8-bit synths</span><b>★</b><span>GeoCities energy</span><b>★</b><span>Be kind, rewind</span><b>★</b>
+        <span>Build something retro</span><b>★</b><span>Get something retro</span><b>★</b><span>Text adventures</span><b>★</b><span>Dial-up BBSes</span><b>★</b><span>Chiptune trackers</span><b>★</b><span>GeoCities energy</span><b>★</b><span>Be kind, rewind</span><b>★</b>
+        <span>Build something retro</span><b>★</b><span>Get something retro</span><b>★</b><span>Text adventures</span><b>★</b><span>Dial-up BBSes</span><b>★</b><span>Chiptune trackers</span><b>★</b><span>GeoCities energy</span><b>★</b><span>Be kind, rewind</span><b>★</b>
       </div>
     </div>
 
@@ -173,7 +194,7 @@
     <section class="section" id="about">
       <div class="about">
         <article class="window reveal">
-          <div class="window__bar"><span class="window__close"></span><span class="window__title">README.TXT</span></div>
+          <div class="window__bar"><span class="window__close" aria-hidden="true"></span><span class="window__title">README.TXT</span></div>
           <div class="window__body about__body">
             <p class="label">What is this?</p>
             <h2>You ship. <span class="hl hl--pink">We ship.</span></h2>
@@ -183,16 +204,16 @@
               project has to feel like it came from another decade.
             </p>
             <p>
-              It doesn't have to be old tech. It has to have <em>old soul</em>. A modern web app wearing a
-              Windows&nbsp;95 skin counts. So does a game that fits in 64&nbsp;KB, a synth that only speaks
-              square waves, or a real Arduino in a cassette shell.
+              It doesn't have to run on old hardware. It has to have <em>old soul</em>. A modern web app
+              dressed as Windows&nbsp;3.1 counts. So does a game that fits in 64&nbsp;KB, a synth that only
+              speaks square waves, or an Arduino living inside a cassette shell.
             </p>
           </div>
         </article>
 
         <ul class="specs reveal">
           <li class="spec spec--orange"><span class="spec__k">Cost</span><span class="spec__v">$0.00</span></li>
-          <li class="spec spec--pink"><span class="spec__k">Who</span><span class="spec__v">Teens 13–18</span></li>
+          <li class="spec spec--pink"><span class="spec__k">Who</span><span class="spec__v">Ages<br />13–18</span></li>
           <li class="spec spec--indigo"><span class="spec__k">Skill</span><span class="spec__v">Any. Really.</span></li>
           <li class="spec spec--cream"><span class="spec__k">Era</span><span class="spec__v">'70s → Y2K</span></li>
         </ul>
@@ -203,13 +224,13 @@
     <section class="section section--band" id="how">
       <div class="section__head reveal">
         <p class="label">How it works</p>
-        <h2>Three disks. <span class="hl hl--orange">Insert in order.</span></h2>
+        <h2>Three disks. <span class="hl hl--dark">Insert in order.</span></h2>
       </div>
 
       <ol class="disks">
         <li class="disk reveal" style="--c: var(--orange)">
           <svg class="disk__art" viewBox="0 0 120 120" aria-hidden="true">
-            <rect x="6" y="6" width="108" height="108" rx="6" fill="var(--c)" stroke="#161210" stroke-width="5"/>
+            <rect x="6" y="6" width="108" height="108" rx="6" fill="#f5a50b" stroke="#161210" stroke-width="5"/>
             <path d="M6 100 h8 v14" fill="none" stroke="#161210" stroke-width="5"/>
             <rect x="30" y="6" width="58" height="38" fill="#d9d4c7" stroke="#161210" stroke-width="5"/>
             <rect x="66" y="13" width="12" height="24" fill="#161210"/>
@@ -218,12 +239,12 @@
             <text x="60" y="98" text-anchor="middle" font-family="VT323, monospace" font-size="16" fill="#161210">BUILD.EXE</text>
           </svg>
           <h3>Build</h3>
-          <p>Pick an era, pick a stack, make something. Track your hours with <a href="https://hackatime.hackclub.com" target="_blank" rel="noopener">Hackatime</a> while you work so they count.</p>
+          <p>Pick an era and make something with old soul. Track your time with <a href="https://hackatime.hackclub.com" target="_blank" rel="noopener">Hackatime</a> so every hour counts.</p>
         </li>
 
         <li class="disk reveal" style="--c: var(--pink)">
           <svg class="disk__art" viewBox="0 0 120 120" aria-hidden="true">
-            <rect x="6" y="6" width="108" height="108" rx="6" fill="var(--c)" stroke="#161210" stroke-width="5"/>
+            <rect x="6" y="6" width="108" height="108" rx="6" fill="#ec3b78" stroke="#161210" stroke-width="5"/>
             <path d="M6 100 h8 v14" fill="none" stroke="#161210" stroke-width="5"/>
             <rect x="30" y="6" width="58" height="38" fill="#d9d4c7" stroke="#161210" stroke-width="5"/>
             <rect x="66" y="13" width="12" height="24" fill="#161210"/>
@@ -232,12 +253,12 @@
             <text x="60" y="98" text-anchor="middle" font-family="VT323, monospace" font-size="16" fill="#161210">SHIP.EXE</text>
           </svg>
           <h3>Ship</h3>
-          <p>Put it online with a playable demo and open-source code. Write a README a stranger could actually follow.</p>
+          <p>Put it online with a demo anyone can try and the code open source. Write a README a stranger could follow.</p>
         </li>
 
         <li class="disk reveal" style="--c: var(--indigo)">
           <svg class="disk__art" viewBox="0 0 120 120" aria-hidden="true">
-            <rect x="6" y="6" width="108" height="108" rx="6" fill="var(--c)" stroke="#161210" stroke-width="5"/>
+            <rect x="6" y="6" width="108" height="108" rx="6" fill="#3b2f9a" stroke="#161210" stroke-width="5"/>
             <path d="M6 100 h8 v14" fill="none" stroke="#161210" stroke-width="5"/>
             <rect x="30" y="6" width="58" height="38" fill="#d9d4c7" stroke="#161210" stroke-width="5"/>
             <rect x="66" y="13" width="12" height="24" fill="#161210"/>
@@ -246,9 +267,23 @@
             <text x="60" y="98" text-anchor="middle" font-family="VT323, monospace" font-size="16" fill="#161210">SHOP.EXE</text>
           </svg>
           <h3>Shop</h3>
-          <p>Approved hours turn into <strong>tapes</strong>. Spend them in the Retroverse shop on gear that's as retro as what you built.</p>
+          <p>Approved hours turn into <strong>tapes</strong>. Spend them in the Retroverse shop on gear as retro as what you built.</p>
         </li>
       </ol>
+
+      <div class="checklist reveal">
+        <div class="checklist__head">
+          <p class="checklist__title">SHIP-CHECK.TXT</p>
+          <p class="checklist__score"><span id="checkCount">0</span>/5 ready</p>
+        </div>
+        <ul>
+          <li><label><input type="checkbox" /><span class="box" aria-hidden="true"></span>It looks, sounds or works like it's from the '70s–Y2K</label></li>
+          <li><label><input type="checkbox" /><span class="box" aria-hidden="true"></span>The code is open source on GitHub</label></li>
+          <li><label><input type="checkbox" /><span class="box" aria-hidden="true"></span>There's a demo link anyone can try</label></li>
+          <li><label><input type="checkbox" /><span class="box" aria-hidden="true"></span>The README explains what it is and how to run it</label></li>
+          <li><label><input type="checkbox" /><span class="box" aria-hidden="true"></span>Your hours are tracked on Hackatime</label></li>
+        </ul>
+      </div>
     </section>
 
     <!-- ============ IDEAS ============ -->
@@ -256,7 +291,7 @@
       <div class="section__head reveal">
         <p class="label">Stuck on what to build?</p>
         <h2>Pick a <span class="hl hl--indigo">cartridge.</span></h2>
-        <p class="section__sub">Real things people built on old machines. Click a cartridge to blow the dust off, or let the machine below remix a modern app into an old one.</p>
+        <p class="section__sub">Real things people built on old machines. Tap one to blow the dust off, or let the machine remix a modern app into an old one.</p>
       </div>
 
       <div class="machine reveal">
@@ -269,6 +304,7 @@
         </button>
       </div>
 
+      <p class="swipe-hint" aria-hidden="true">swipe the shelf →</p>
       <div class="carts">
         <button class="cart reveal" type="button" style="--c: var(--orange)" data-name="Text adventure">
           <span class="cart__label"><span class="cart__era">TEXT MODE · 1979</span><span class="cart__name">Text adventure</span></span>
@@ -290,7 +326,7 @@
           <span class="cart__label"><span class="cart__era">WINDOWS 3.1 · 1992</span><span class="cart__name">Desktop in a browser</span></span>
           <span class="cart__desc">Program Manager, grey 3D buttons, a working calculator and a fake "General Protection Fault" when it all goes wrong.</span>
         </button>
-        <button class="cart reveal" type="button" style="--c: var(--orange)" data-name="Virtual pet">
+        <button class="cart reveal" type="button" style="--c: var(--green)" data-name="Virtual pet">
           <span class="cart__label"><span class="cart__era">LCD · 1996</span><span class="cart__name">Virtual pet</span></span>
           <span class="cart__desc">A pixel creature on a keychain screen that gets hungry, gets sick and absolutely needs feeding during class.</span>
         </button>
@@ -299,7 +335,7 @@
           <span class="cart__desc">Tiled backgrounds, a guestbook, a webring, an under-construction GIF and a MIDI that plays the moment it loads.</span>
         </button>
         <button class="cart cart--dark reveal" type="button" style="--c: var(--pink)" data-name="Pocket gadget">
-          <span class="cart__label"><span class="cart__era">HARDWARE · 1979</span><span class="cart__name">Pocket gadget</span></span>
+          <span class="cart__label"><span class="cart__era">HARDWARE · ANY YEAR</span><span class="cart__name">Pocket gadget</span></span>
           <span class="cart__desc">Solder something with old soul: a cassette-shaped speaker, a four-button handheld, a clicky macropad with a rotary dial.</span>
         </button>
       </div>
@@ -308,7 +344,7 @@
     <!-- ============ SHOP ============ -->
     <section class="section section--band" id="shop">
       <div class="window window--shop reveal">
-        <div class="window__bar"><span class="window__close"></span><span class="window__title">SHOP.EXE · loading catalog…</span></div>
+        <div class="window__bar"><span class="window__close" aria-hidden="true"></span><span class="window__title">SHOP.EXE · loading catalog…</span></div>
         <div class="window__body">
           <div class="shop__head">
             <div>
@@ -353,7 +389,7 @@
         </details>
         <details>
           <summary>What counts as "retro"?</summary>
-          <p>If it looks, sounds or works like something from the '70s through Y2K, it counts. That can be the aesthetic (pixels, CRT glow, beige plastic), a constraint (4 colours, 64&nbsp;KB, text-only) or actual old tech. When in doubt, ask.</p>
+          <p>If it looks, sounds or works like something from the '70s through Y2K, it counts. That can be the look (pixels, CRT glow, beige plastic), a limit you set yourself (4 colours, 64&nbsp;KB, text only) or actual old tech. When in doubt, ask.</p>
         </details>
         <details>
           <summary>Does it have to be a game?</summary>
@@ -361,7 +397,7 @@
         </details>
         <details>
           <summary>I've never coded before. Can I still join?</summary>
-          <p>Yes, and that's who this is for. A first-ever HTML page dressed up like 1997 is a perfectly good ship. You'll get help from other Hack Clubbers on Slack.</p>
+          <p>Yes, and that's who this is for. A first-ever HTML page dressed up like 1997 is a perfectly good ship. Other Hack Clubbers on Slack will help you along.</p>
         </details>
         <details>
           <summary>How do tapes work?</summary>
@@ -394,7 +430,7 @@
     <section class="section final">
       <div class="final__stripes" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="window window--dialog reveal">
-        <div class="window__bar"><span class="window__close"></span><span class="window__title">Alert</span></div>
+        <div class="window__bar"><span class="window__close" aria-hidden="true"></span><span class="window__title">Alert</span></div>
         <div class="window__body final__body">
           <svg class="final__icon" viewBox="0 0 16 16" aria-hidden="true">
             <path fill="#161210" d="M6 1h4v1h1v1h1v1h1v1h1v6h-1v1h-1v1h-1v1h-1v1H6v-1H5v-1H4v-1H3v-1H2V5h1V4h1V3h1V2h1z"/>
@@ -406,7 +442,7 @@
             <p>RSVP now to hear the moment Retroverse opens. Then go build something your parents would recognise.</p>
             <div class="final__ctas">
               <a class="btn btn--big" href="#top">Not yet</a>
-              <a class="btn btn--primary btn--big" href="#" data-rsvp>RSVP</a>
+              <a class="btn btn--primary btn--big btn--ring" href="#" data-rsvp>RSVP</a>
             </div>
           </div>
         </div>
@@ -416,22 +452,39 @@
 
   <footer class="footer">
     <div class="webring">
-      <span class="badge badge--a">BEST VIEWED<br/>800×600</span>
-      <span class="badge badge--b">MADE WITH<br/>NOTEPAD</span>
-      <span class="badge badge--c">Y2K<br/>COMPLIANT</span>
-      <span class="badge badge--d">HACK<br/>CLUB</span>
-      <span class="badge badge--e">NO<br/>FRAMES</span>
-      <span class="counter" aria-label="Your visit count">
+      <span class="badge badge--a">BEST VIEWED<br />800×600</span>
+      <span class="badge badge--b">MADE WITH<br />NOTEPAD</span>
+      <span class="badge badge--c">Y2K<br />COMPLIANT</span>
+      <span class="badge badge--d">HACK<br />CLUB</span>
+      <span class="badge badge--e">NO<br />FRAMES</span>
+      <span class="counter">
         <span class="counter__k">your visits</span>
-        <span class="counter__digits" id="visits">0000</span>
+        <span class="counter__digits" id="visits" aria-label="Your visit count">0000</span>
       </span>
     </div>
     <div class="footer__row">
       <p>Retroverse is a <a href="https://hackclub.com/" target="_blank" rel="noopener">Hack Club</a> You Ship, We Ship program.</p>
       <p class="footer__px">Be kind, rewind. ◀◀</p>
     </div>
-    <p class="footer__hint">psst: ↑ ↑ ↓ ↓ ← → ← → B A</p>
+    <p class="footer__hint">psst: try typing <b>help</b> in the terminal, or ↑ ↑ ↓ ↓ ← → ← → B A</p>
   </footer>
+
+  <!-- ============ TERMINAL ============ -->
+  <dialog class="term" id="term" aria-label="Retroverse terminal">
+    <div class="window">
+      <div class="window__bar">
+        <button class="window__close window__close--btn" type="button" id="termClose" aria-label="Close terminal"></button>
+        <span class="window__title">RETRO-DOS · C:\</span>
+      </div>
+      <div class="term__screen" id="termScreen">
+        <div class="term__out" id="termOut" aria-live="polite"></div>
+        <form class="term__line" id="termForm" autocomplete="off">
+          <label for="termIn">C:\&gt;</label>
+          <input id="termIn" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" enterkeyhint="go" />
+        </form>
+      </div>
+    </div>
+  </dialog>
 
   <script src="script.js"></script>
 </body>
