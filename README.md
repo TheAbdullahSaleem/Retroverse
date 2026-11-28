@@ -43,7 +43,7 @@ npx serve .
 index.html   the page
 styles.css   styling
 script.js    the terminal, idea button, checklist, menu and pixel icons
-favicon.svg  the "h" icon
+favicon.svg  the little red-square logo
 og.png       preview image for when the link gets shared
 references/  the moodboard we started from
 ```
