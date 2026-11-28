@@ -4,7 +4,7 @@ Make something that feels old, and we'll send you something old.
 
 Retroverse is a Hack Club YSWS (You Ship, We Ship) for teens. You build a project with an old-school vibe, ship it, and trade the hours you put in for real retro gear from the shop.
 
-This repo is the landing page.
+This repo is the landing page. It's designed like the owner's manual for an old computer, the kind you'd find in a box in your parents' garage, with someone's pen notes in the margins.
 
 ## What counts as retro?
 
@@ -42,7 +42,7 @@ npx serve .
 ```
 index.html   the page
 styles.css   styling
-script.js    the terminal, idea button, checklist, menu and shop icons
+script.js    the terminal, idea button, checklist, menu and pixel icons
 favicon.svg  the "h" icon
 og.png       preview image for when the link gets shared
 references/  the moodboard we started from
@@ -58,6 +58,6 @@ references/  the moodboard we started from
 ## Fun stuff hidden in the page
 
 - Click the computer at the top and type `help`.
-- The year buttons under it change the screen colours.
-- You can drag the floppy and the cassette around.
-- Sound is off by default, there's a checkbox in the menu bar.
+- The buttons under it switch the screen between green, amber and white.
+- The "before you ship" checklist remembers what you've ticked.
+- Sound is off by default. Turn it on from the top bar if you want clicks and beeps.
