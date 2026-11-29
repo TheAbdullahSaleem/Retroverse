@@ -1,7 +1,7 @@
 // Retroverse
 
 // Paste the RSVP link here and every RSVP button will use it.
-var RSVP_URL = "";
+var RSVP_URL = "https://rsvp.soon.it/retroverse/";
 
 // RSVP buttons
 var statusTimer;
