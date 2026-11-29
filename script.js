@@ -76,16 +76,16 @@ document.querySelectorAll("[data-slack]").forEach(function (link) { link.href = 
   open(icons[0]);
 })();
 
-// the computer watches your mouse: the eyes stay put and the pupils move
+// the computer watches your mouse (or your finger) and blinks now and then.
+// The eyes stay put; the pupils move.
 (function () {
   var mascot = document.querySelector(".mascot");
-  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!mascot || still || !window.matchMedia("(pointer: fine)").matches) return;
+  if (!mascot || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   var eyes = mascot.querySelectorAll(".eye");
   var REACH = 2; // how far a pupil can travel, in the drawing's own pixels
 
-  window.addEventListener("pointermove", function (event) {
+  function look(event) {
     eyes.forEach(function (eye) {
       var box = eye.querySelector(".eye__white").getBoundingClientRect();
       var dx = event.clientX - (box.left + box.width / 2);
@@ -97,5 +97,16 @@ document.querySelectorAll("[data-slack]").forEach(function (link) { link.href = 
       var y = Math.round((dy / far) * reach);
       eye.querySelector(".pupil").setAttribute("transform", "translate(" + x + " " + y + ")");
     });
-  });
+  }
+  window.addEventListener("pointermove", look);
+  window.addEventListener("pointerdown", look);
+
+  function blink() {
+    mascot.classList.add("is-blinking");
+    setTimeout(function () {
+      mascot.classList.remove("is-blinking");
+      setTimeout(blink, 2500 + Math.random() * 4000);
+    }, 140);
+  }
+  setTimeout(blink, 2500);
 })();

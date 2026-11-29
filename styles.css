@@ -1,5 +1,8 @@
 /* Retroverse: one-bit desktop. Ink, paper and one grey, by day or by night. */
 
+/* stands in for the pixel font until it arrives: Arial is 35% wider, so shrink it to match */
+@font-face { font-family: "Pixel stand-in"; src: local("Arial"), local("Helvetica"), local("Roboto"); size-adjust: 74%; }
+
 :root {
   color-scheme: light;
   --ink: #000;
@@ -11,7 +14,7 @@
   --bezel: 10px;
   --bar: 46px;
   --text: "Baloo 2", "Trebuchet MS", sans-serif;
-  --pixel: "Jersey 10", "Courier New", monospace;
+  --pixel: "Jersey 10", "Pixel stand-in", sans-serif;
 }
 
 :root[data-theme="dark"] {
@@ -39,9 +42,11 @@ body {
 }
 
 /* Black one-pixel dots flicker if they move, so they never do. They are one layer
-   behind the whole page, held still by the graphics card (will-change). Anything
-   that shouldn't show them paints its own background over the top. */
-body::before {
+   behind the page's content, held still by the graphics card (will-change). Anything
+   that shouldn't show them paints its own background over the top. main's own paper
+   colour is underneath, for whatever the still layer can't reach (full-page captures). */
+main { position: relative; z-index: 0; background: var(--paper); }
+main::before {
   content: "";
   position: fixed;
   inset: 0 var(--bezel);
@@ -96,7 +101,8 @@ a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 2px; 
   font: 400 1.45rem/1 var(--pixel);
   white-space: nowrap;
 }
-.menubar nav { display: flex; }
+/* if the words ever don't fit, the menu clips itself rather than widening the page */
+.menubar nav { display: flex; min-width: 0; overflow: hidden; }
 .menubar a {
   display: flex;
   align-items: center;
@@ -105,8 +111,8 @@ a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 2px; 
 }
 .menubar a:focus-visible, .menubar a:active { background: var(--ink); color: var(--paper); outline: none; }
 @media (hover: hover) { .menubar a:hover { background: var(--ink); color: var(--paper); } }
-.menubar__home { margin-right: 4px; }
-.menubar__home img { width: 26px; height: 26px; }
+.menubar__home { flex: none; margin-right: 4px; }
+.menubar__home img { width: 32px; height: 32px; }
 @media (hover: hover) { .menubar__home:hover img { outline: 2px solid var(--paper); } }
 .menubar__end { margin-left: auto; }
 .menubar__clock { align-self: center; min-width: 5.6em; text-align: right; }
@@ -121,7 +127,7 @@ a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 2px; 
   cursor: pointer;
 }
 .js .menubar__theme { display: flex; }
-.menubar__theme svg { width: 22px; height: 22px; fill: currentColor; }
+.menubar__theme svg { width: 24px; height: 24px; fill: currentColor; }
 .menubar__theme:focus-visible, .menubar__theme:active { background: var(--ink); color: var(--paper); outline: none; }
 @media (hover: hover) { .menubar__theme:hover { background: var(--ink); color: var(--paper); } }
 
@@ -269,8 +275,9 @@ h1 {
 .win h2 + p { margin-top: 10px; }
 .win h3 { font-size: 1.35rem; font-weight: 700; line-height: 1.2; }
 
-/* the photos are black on white: multiply lets the paper show through the white */
-.bitmap { image-rendering: pixelated; mix-blend-mode: multiply; }
+/* The photos are black on white: multiply lets the paper show through the white.
+   They scale smoothly on purpose; hard-edged scaling made uneven dots that shimmered. */
+.bitmap { mix-blend-mode: multiply; }
 /* at night they become small prints, because a negative of a photo looks wrong */
 :root[data-theme="dark"] .bitmap { mix-blend-mode: normal; filter: sepia(0.2) brightness(0.88); box-shadow: 0 0 0 4px #fff; }
 :root[data-theme="dark"] .shelf { column-gap: 18px; }
@@ -283,6 +290,10 @@ h1 {
 :root[data-theme="dark"] .mascot .eye__white { fill: var(--ink); }
 :root[data-theme="dark"] .mascot .pupil [fill="#000"] { fill: var(--paper); }
 :root[data-theme="dark"] .mascot .pupil [fill="#fff"] { fill: var(--ink); }
+/* the closed eyes, swapped in for a moment to blink */
+.mascot .lid { visibility: hidden; }
+.mascot.is-blinking .lid { visibility: visible; }
+.mascot.is-blinking .eye__open { visibility: hidden; }
 .icon { fill: var(--ink); }
 .icon [fill="#fff"] { fill: var(--paper); }
 
@@ -399,6 +410,11 @@ h1 {
 
 /* ---------- smaller screens ---------- */
 
+/* the fullest menu (821 to 960 wide): larger text may grow it only until it fills the bar */
+@media (min-width: 821px) and (max-width: 960px) {
+  .menubar { font-size: min(1.45rem, 2.85vw); }
+}
+
 @media (max-width: 960px) {
   .ideas { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "icons" "note"; }
   .js .note article { min-height: 0; }
@@ -429,7 +445,8 @@ h1 {
     padding: 0 4px;
     border-top: var(--bezel) solid var(--frame);
     border-radius: 0;
-    font-size: 1.35rem;
+    /* grows with the reader's text size, but only as far as the words still fit */
+    font-size: min(1.35rem, 5.6vw);
   }
   .menubar::before, .menubar::after {
     content: "";
@@ -443,7 +460,6 @@ h1 {
   .menubar::after { left: auto; right: 0; transform: scaleX(-1); }
   .menubar a { padding: 0 8px; }
   .menubar__theme { padding: 0 7px; }
-  .menubar__theme svg { width: 20px; height: 20px; }
   .menubar__home { margin-right: 0; }
 
   /* mascot first, so the page has its face on the first screen */
@@ -470,7 +486,7 @@ h1 {
   .icons { grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr)); gap: 10px 2px; }
   .icons button { gap: 4px; padding: 2px 0; font-size: 1.1rem; }
   .icons span { padding: 1px 3px; }
-  .icon { width: 52px; height: 52px; padding: 4px; }
+  .icon { width: 56px; height: 56px; padding: 4px; }
   .js .note article { min-height: 188px; }
   .note article { padding: 16px; }
 
@@ -491,7 +507,7 @@ h1 {
 }
 
 @media (max-width: 360px) {
-  .menubar { font-size: 1.22rem; }
+  .menubar { font-size: min(1.22rem, 6.9vw); }
   .menubar a { padding: 0 6px; }
   .menubar__theme { padding: 0 5px; }
   .menubar__home { display: none !important; }
@@ -513,7 +529,7 @@ h1 {
   .win__body.ideas { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); grid-template-areas: "head head" "icons note"; gap: 12px 16px; padding: 18px 16px; }
   .icons { grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr)); gap: 8px 2px; }
   .icons button { gap: 3px; padding: 2px 0; font-size: 1.05rem; }
-  .icon { width: 46px; height: 46px; padding: 3px; }
+  .icon { width: 52px; height: 52px; padding: 2px; }
   .js .note article { min-height: 0; }
   .note article { padding: 12px 14px; }
 }
