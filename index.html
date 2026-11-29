@@ -4,147 +4,308 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Retroverse, a Hack Club YSWS</title>
-  <meta name="description" content="Build something old and ship it. Get something old back. A free Hack Club program for ages 13 to 18.">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Old tech. New tricks. Build something retro, ship it, and get retro gear. A Hack Club YSWS.">
+  <meta name="theme-color" content="#000000">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Retroverse">
-  <meta property="og:description" content="Build something old and ship it. Get something old back.">
+  <meta property="og:description" content="The past called. It wants its tech back.">
   <meta property="og:image" content="og.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Jersey+10&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<header class="top wrap">
-  <a class="flag" href="https://hackclub.com/"><img src="https://assets.hackclub.com/flag-orpheus-top.svg" alt="Hack Club" width="96" height="54"></a>
-  <a class="logo" href="#main">Retroverse</a>
+<a class="skip" href="#main">Skip to content</a>
+<div class="bezel" aria-hidden="true"></div>
+
+<header class="menubar">
+  <a class="menubar__home" href="#main" aria-label="Retroverse, back to the top"><img src="favicon.svg" alt="" width="26" height="26"></a>
   <nav aria-label="Main">
-    <a href="#how">How it works</a>
+    <a href="#about">About</a>
     <a href="#ideas">Ideas</a>
+    <a class="wide-only" href="#how">How it works</a>
     <a href="#shop">Shop</a>
-    <a href="#faq">Questions</a>
+    <a href="#faq">FAQ</a>
   </nav>
-  <a class="button button--small" href="#" data-rsvp>RSVP</a>
+  <a class="menubar__end wide-only" href="https://hackclub.enterprise.slack.com/archives/C0CMKPA6G2D" data-slack>Slack</a>
+  <a class="menubar__rsvp" href="https://rsvp.soon.it/retroverse/" data-rsvp>RSVP</a>
+  <time class="menubar__clock" id="clock" aria-hidden="true"></time>
 </header>
-<p class="status" id="status" role="status"></p>
 
 <main id="main">
 
-  <section class="hero wrap">
-    <h1>Build <br class="narrow">something old. <br class="wide"><span>Get <br class="narrow">something old.</span></h1>
-    <div class="hero__row">
-      <p>Retroverse is a free Hack Club program for ages 13 to 18. Make a project that feels like it's from another decade, ship it, and trade your hours for real retro gear.</p>
-      <div class="hero__actions">
-        <a class="button" href="#" data-rsvp>RSVP</a>
-        <a class="more" href="#how">See how it works</a>
+  <section class="hero">
+    <a class="flag" href="https://hackclub.com/"><img src="https://assets.hackclub.com/flag-orpheus-top.svg" alt="Hack Club" width="112" height="63"></a>
+    <div class="hero__words">
+      <h1><span>The past <br>called.</span> <span>It wants its</span> <span>tech back.</span></h1>
+      <p>Retroverse is a <a href="https://hackclub.com/">Hack Club</a> YSWS for people who like old tech. Make something that feels like it's from another decade, ship it, and get retro gear for it.</p>
+      <div class="actions">
+        <a class="btn btn--default" href="https://rsvp.soon.it/retroverse/" data-rsvp>RSVP</a>
+        <a class="btn" href="https://hackclub.enterprise.slack.com/archives/C0CMKPA6G2D" data-slack>Join the Slack channel</a>
       </div>
+      <p class="hint">Not on Hack Club Slack yet? <a href="https://hackclub.com/slack">Sign up first.</a></p>
     </div>
-    <figure class="hero__photo">
-      <img src="img/computer.jpg" alt="A beige Commodore 64 home computer with dark brown keys" width="964" height="516" fetchpriority="high">
-      <figcaption>Commodore 64, 1982. It had 64&nbsp;KB of memory, and people still made wonderful things with it.</figcaption>
-    </figure>
+    <div class="hero__art">
+      <svg class="mascot" viewBox="0 0 460 400" role="img" aria-label="A friendly cartoon computer holding an old telephone handset">
+      <g fill="none" stroke="#000" stroke-width="5" stroke-linecap="round">
+      <path d="M60 62 48 44"/><path d="M84 52 82 30"/><path d="M41 84 22 76"/>
+      <circle cx="404" cy="40" r="9"/><circle cx="432" cy="72" r="5"/><circle cx="376" cy="18" r="4"/>
+      </g>
+      <ellipse cx="262" cy="374" rx="170" ry="11" fill="#c4c4c4"/>
+      <path d="M103.6 236.8 L107.0 245.3 L115.2 248.6 L119.3 245.8 L115.0 242.1 L106.3 242.9 L101.0 249.5 L103.4 257.6 L110.5 261.9 L115.3 260.4 L113.1 256.2 L105.4 254.6 L98.1 258.4 L96.6 266.1 L101.3 272.9 L107.5 274.8 L109.6 271.8 L105.2 267.6 L97.3 266.8 L91.1 271.3 L90.7 279.0 L95.3 285.2 L100.7 286.7 L102.1 283.4 L97.8 279.0 L90.2 277.7 L84.0 281.6 L82.7 288.8 L86.3 295.4 L91.5 297.8 L93.8 295.3 L91.0 290.6 L84.2 287.9 L77.2 289.7 L73.9 295.8 L75.4 303.0 L80.0 307.4 L83.9 307.2 L84.0 303.3 L79.6 299.0 L72.7 297.5 L66.8 300.5 L64.5 306.8 L66.5 313.3 L70.9 317.1 L74.5 316.8 L74.9 313.3 L71.3 309.1 L65.2 307.0 L59.1 308.5 L55.6 313.4 L55.7 319.6 L58.8 324.7 L63.0 326.9 L65.9 325.9 L65.9 322.6 L62.8 319.1 L57.6 317.1 L52.0 317.8 L48.0 321.2 L46.6 326.3 L48.1 331.5 L51.6 335.3 L55.6 336.8 L58.6 336.0 L59.5 333.6 L57.8 330.8 L54.1 328.8 L49.3 328.5 L44.7 330.4 L41.7 334.0 L40.9 338.6 L42.6 343.1 L46.3 346.3 L50.8 347.7 L54.9 347.0 L57.3 344.8 L57.2 342.2 L54.7 340.3 L50.6 340.3 L46.3 342.7 L46.3 342.7 L42.9 347.6 L42.8 353.4 L46.4 358.0 L52.0 359.7 L57.5 358.5 L60.9 355.3 L61.2 352.0 L58.7 350.4 L54.7 351.5 L51.2 355.5 L49.9 361.0 L51.6 366.2 L55.9 369.5 L61.5 369.6 L66.5 366.9 L69.3 362.6 L69.3 358.7 L66.8 357.1 L63.6 358.8 L61.4 363.5 L61.8 369.4 L65.2 374.2 L70.7 375.9 L76.4 373.8 L80.1 369.0 L80.8 363.6 L78.7 360.5 L75.6 361.4 L73.8 365.9 L75.0 372.1 L79.5 376.8 L85.8 377.5 L91.2 373.8 L93.5 367.5 L92.3 362.2 L89.0 360.7 L86.6 364.1 L87.5 370.2 L92.2 375.5 L98.9 376.5 L104.5 372.4 L106.3 365.5 L104.3 359.9 L100.7 358.9 L99.0 363.0 L101.5 369.3 L107.7 373.3 L114.7 372.0 L118.7 365.8 L118.0 358.5 L114.3 354.8 L111.2 356.7 L112.2 362.4 L117.8 367.6 L125.2 367.9 L130.3 362.6 L130.5 354.9 L126.8 349.7 L122.9 350.1 L123.0 355.1 L128.1 360.4 L135.7 361.4 L141.3 356.7 L141.9 348.9 L138.0 343.0 L133.6 342.6 L133.0 346.9 L137.9 352.0 L145.6 353.2 L151.5 348.7 L152.1 341.0 L147.9 334.8 L142.9 333.8 L141.8 337.6 L146.4 342.3 L154.1 343.3 L160.2 338.9 L160.8 331.3 L156.2 325.1 L150.7 323.7" fill="none" stroke="#000" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M216 268h96l12 30H204z" fill="#c4c4c4" stroke="#000" stroke-width="6" stroke-linejoin="round"/>
+      <rect x="176" y="52" width="222" height="224" rx="30" fill="#000"/>
+      <rect x="154" y="46" width="218" height="232" rx="28" fill="#fff" stroke="#000" stroke-width="7"/>
+      <path d="M386 92v130" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <rect x="176" y="68" width="174" height="152" rx="22" fill="#000"/>
+      <rect x="189" y="81" width="148" height="126" rx="13" fill="#fff"/>
+      <path d="M199 104q2-13 18-13" fill="none" stroke="#c4c4c4" stroke-width="6" stroke-linecap="round"/>
+      <g class="eyes">
+      <g class="eye"><ellipse cx="238" cy="130" rx="10" ry="15" fill="#000"/><circle cx="241" cy="124" r="3.5" fill="#fff"/></g>
+      <g class="eye"><ellipse cx="290" cy="130" rx="10" ry="15" fill="#000"/><circle cx="293" cy="124" r="3.5" fill="#fff"/></g>
+      </g>
+      <path d="M232 164q32 36 64 0z" fill="#000" stroke="#000" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M250 177q14-8 28 0-14 11-28 0z" fill="#fff"/>
+      <g stroke="#000" stroke-width="3.5" stroke-linecap="round"><path d="M207 158l-6 9M217 159l-6 9M317 158l-6 9M327 159l-6 9"/></g>
+      <rect x="180" y="235" width="5" height="5" fill="#000"/>
+      <rect x="185" y="235" width="5" height="5" fill="#000"/>
+      <rect x="190" y="235" width="5" height="5" fill="#000"/>
+      <rect x="195" y="235" width="5" height="5" fill="#000"/>
+      <rect x="180" y="240" width="5" height="5" fill="#000"/>
+      <rect x="200" y="240" width="5" height="5" fill="#000"/>
+      <rect x="180" y="245" width="5" height="5" fill="#000"/>
+      <rect x="185" y="245" width="5" height="5" fill="#000"/>
+      <rect x="190" y="245" width="5" height="5" fill="#000"/>
+      <rect x="195" y="245" width="5" height="5" fill="#000"/>
+      <rect x="180" y="250" width="5" height="5" fill="#000"/>
+      <rect x="190" y="250" width="5" height="5" fill="#000"/>
+      <rect x="180" y="255" width="5" height="5" fill="#000"/>
+      <rect x="195" y="255" width="5" height="5" fill="#000"/>
+      <rect x="180" y="260" width="5" height="5" fill="#000"/>
+      <rect x="200" y="260" width="5" height="5" fill="#000"/>
+      <rect x="270" y="244" width="78" height="9" rx="3" fill="#000"/>
+      <rect x="270" y="261" width="12" height="6" fill="#000"/>
+      <path d="M158 308h214l34 46H128z" fill="#fff" stroke="#000" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M128 354h278v14H128z" fill="#000" stroke="#000" stroke-width="6" stroke-linejoin="round"/>
+      <polygon points="168.2,315.0 180.2,315.0 176.5,322.2 164.0,322.2" fill="#000"/>
+      <polygon points="185.8,315.0 197.8,315.0 194.9,322.2 182.4,322.2" fill="#000"/>
+      <polygon points="203.4,315.0 215.4,315.0 213.3,322.2 200.8,322.2" fill="#000"/>
+      <polygon points="221.0,315.0 233.0,315.0 231.8,322.2 219.2,322.2" fill="#000"/>
+      <polygon points="238.7,315.0 250.6,315.0 250.2,322.2 237.7,322.2" fill="#000"/>
+      <polygon points="256.3,315.0 268.3,315.0 268.6,322.2 256.1,322.2" fill="#000"/>
+      <polygon points="273.9,315.0 285.9,315.0 287.0,322.2 274.5,322.2" fill="#000"/>
+      <polygon points="291.5,315.0 303.5,315.0 305.4,322.2 292.9,322.2" fill="#000"/>
+      <polygon points="309.2,315.0 321.1,315.0 323.9,322.2 311.3,322.2" fill="#000"/>
+      <polygon points="326.8,315.0 338.8,315.0 342.3,322.2 329.7,322.2" fill="#000"/>
+      <polygon points="344.4,315.0 356.4,315.0 360.7,322.2 348.2,322.2" fill="#000"/>
+      <polygon points="167.0,327.0 180.8,327.0 177.4,334.2 163.0,334.2" fill="#000"/>
+      <polygon points="187.2,327.0 201.0,327.0 198.5,334.2 184.1,334.2" fill="#000"/>
+      <polygon points="207.5,327.0 221.3,327.0 219.6,334.2 205.2,334.2" fill="#000"/>
+      <polygon points="227.8,327.0 241.5,327.0 240.7,334.2 226.4,334.2" fill="#000"/>
+      <polygon points="248.0,327.0 261.8,327.0 261.8,334.2 247.5,334.2" fill="#000"/>
+      <polygon points="268.3,327.0 282.1,327.0 283.0,334.2 268.6,334.2" fill="#000"/>
+      <polygon points="288.6,327.0 302.3,327.0 304.1,334.2 289.7,334.2" fill="#000"/>
+      <polygon points="308.8,327.0 322.6,327.0 325.2,334.2 310.8,334.2" fill="#000"/>
+      <polygon points="329.1,327.0 342.9,327.0 346.3,334.2 331.9,334.2" fill="#000"/>
+      <polygon points="349.4,327.0 363.1,327.0 367.4,334.2 353.1,334.2" fill="#000"/>
+      <polygon points="156.2,339.8 178.6,339.8 175.4,347.0 152.1,347.0" fill="#000"/>
+      <polygon points="196.0,339.8 325.5,339.8 328.0,347.0 193.5,347.0" fill="#c4c4c4" stroke="#000" stroke-width="3"/>
+      <polygon points="345.4,339.8 375.2,339.8 379.7,347.0 348.7,347.0" fill="#000"/>
+      <path d="M110 92C70 110 70 194 110 222" fill="none" stroke="#000" stroke-width="30" stroke-linecap="round"/>
+      <rect x="88" y="68" width="62" height="40" rx="17" transform="rotate(-24 119 88)" fill="#000"/>
+      <rect x="88" y="206" width="62" height="40" rx="17" transform="rotate(24 119 226)" fill="#000"/>
+      <path d="M103 103C82 120 78 140 79 152" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <path d="M128 74q12 1 16 9M128 239q12-2 16-9" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <path d="M163 196C134 206 108 194 92 160" fill="none" stroke="#000" stroke-width="27" stroke-linecap="round"/>
+      <path d="M163 196C134 206 108 194 92 160" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round"/>
+      <circle cx="164" cy="196" r="13" fill="#000"/>
+      <rect x="84" y="171" width="38" height="17" rx="5" transform="rotate(-32 103 180)" fill="#c4c4c4" stroke="#000" stroke-width="5"/>
+      <path d="M64 128q-12 34 12 46 22 8 36-8 6-12-2-36z" fill="#fff" stroke="#000" stroke-width="5" stroke-linejoin="round"/>
+      <rect x="57" y="118" width="46" height="18" rx="9" fill="#fff" stroke="#000" stroke-width="5"/>
+      <rect x="59" y="134" width="43" height="18" rx="9" fill="#fff" stroke="#000" stroke-width="5"/>
+      <rect x="61" y="150" width="40" height="18" rx="9" fill="#fff" stroke="#000" stroke-width="5"/>
+      <path d="M100 152q2-18 15-21 11 0 8 13l-9 18" fill="#fff" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+    </div>
   </section>
 
-  <section class="band" id="how">
-    <div class="wrap section">
-      <h2>How it works</h2>
-      <p class="lead">YSWS means You Ship, We Ship. You put something real online, and something real arrives at your door.</p>
-      <ol class="steps">
-        <li>
-          <span>1</span>
-          <h3>Build it</h3>
-          <p>Make anything with the feel of the '70s to about 2000. Keep <a href="https://hackatime.hackclub.com">Hackatime</a> running so your hours are counted.</p>
-        </li>
-        <li>
-          <span>2</span>
-          <h3>Ship it</h3>
-          <p>Put the code on GitHub, add a demo people can try, and write a README that explains how to run it.</p>
-        </li>
-        <li>
-          <span>3</span>
-          <h3>Get your gear</h3>
-          <p>When your project is approved, your hours become tapes. Tapes are what you spend in the shop.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="wrap section ideas" id="ideas">
-    <div class="ideas__intro">
-      <h2>What will you make?</h2>
-      <p class="lead">It doesn't have to run on an old machine. It has to feel like it could have.</p>
-      <button class="button button--line" id="pick" type="button">Pick one for me</button>
-      <figure>
-        <img src="img/floppy.jpg" alt="A grey 3.5 inch IBM floppy disk with a printed label" width="1024" height="683" loading="lazy">
-        <figcaption>A whole operating system once fit on a few of these.</figcaption>
-      </figure>
-    </div>
-    <ul class="ideas__list">
-      <li><h3>Text adventure</h3><p>A dark room, a lamp, and a parser that understands GO NORTH and not much else.</p></li>
-      <li><h3>Dial-up bulletin board</h3><p>A message board you reach from a terminal, with menus drawn in text characters.</p></li>
-      <li><h3>Black and white paint app</h3><p>Pixels, fill patterns, a spray can and an undo that only goes back once.</p></li>
-      <li><h3>Chiptune tracker</h3><p>Square waves, a noise channel, and notes typed into columns.</p></li>
-      <li><h3>A desktop in the browser</h3><p>Grey windows you can drag, a calculator that works, an error box that doesn't help.</p></li>
-      <li><h3>Virtual pet</h3><p>A small creature on a small screen that minds when you forget it.</p></li>
-      <li><h3>Personal homepage</h3><p>Tiled background, guestbook, webring, forever under construction.</p></li>
-      <li><h3>Hardware</h3><p>A macropad with a dial, a speaker inside a cassette shell, a handheld you solder yourself.</p></li>
+  <section class="quick" aria-labelledby="quick-title">
+    <h2 id="quick-title">Quick links</h2>
+    <ul>
+      <li><a href="https://rsvp.soon.it/retroverse/" data-rsvp>RSVP <span aria-hidden="true">&#8599;&#xFE0E;</span></a></li>
+      <li><a href="https://hackclub.enterprise.slack.com/archives/C0CMKPA6G2D" data-slack>Slack <span aria-hidden="true">&#8599;&#xFE0E;</span></a></li>
+      <li><a href="#ideas">Ideas <span aria-hidden="true">&#8595;&#xFE0E;</span></a></li>
+      <li><a href="#shop">Shop <span aria-hidden="true">&#8595;&#xFE0E;</span></a></li>
     </ul>
   </section>
 
-  <section class="wrap section" id="shop">
-    <h2>The shop</h2>
-    <p class="lead">We're still stocking it. These photos show the kind of thing we mean; the final items and prices aren't set yet.</p>
-    <ul class="shelf">
-      <li><div class="shot shot--cut"><img src="img/handheld.jpg" alt="An original grey Game Boy" width="825" height="991" loading="lazy"></div><h3>Handhelds</h3></li>
-      <li><div class="shot shot--cut"><img src="img/instant.jpg" alt="A Polaroid instant camera with a rainbow stripe" width="600" height="700" loading="lazy"></div><h3>Instant cameras</h3></li>
-      <li><div class="shot"><img src="img/walkman.jpg" alt="A black Sony Walkman cassette player" width="768" height="1024" loading="lazy"></div><h3>Cassette players</h3></li>
-      <li><div class="shot"><img src="img/camera.jpg" alt="A silver and brown Kodak 35mm camera" width="1024" height="678" loading="lazy"></div><h3>Film cameras</h3></li>
-    </ul>
-    <p class="also">Also on the list: mechanical keyboards and stickers.</p>
-  </section>
+  <div class="desk">
 
-  <section class="band" id="faq">
-    <div class="wrap section faq">
-      <h2>Questions</h2>
-      <div>
-        <details><summary>Who can join?</summary><p>Anyone from 13 to 18, anywhere in the world. You don't need to be in a Hack Club.</p></details>
-        <details><summary>Does it cost anything?</summary><p>No. It's free.</p></details>
-        <details><summary>What counts as retro?</summary><p>The look (pixels, beige plastic, old type), a limit you set yourself (four colours, text only, a tiny file size) or real old tech. If you're not sure, ask.</p></details>
-        <details><summary>Does it have to be a game?</summary><p>No. Websites, apps, command-line tools, music software and hardware all count.</p></details>
-        <details><summary>I've never coded. Can I still join?</summary><p>Yes. A plain HTML page made to look like 1997 is a good first project, and people on the <a href="https://hackclub.com/slack">Hack Club Slack</a> will help you.</p></details>
-        <details><summary>How many projects can I ship?</summary><p>As many as you like. Each one earns its own tapes.</p></details>
-        <details><summary>Does school work count?</summary><p>No, it needs to be your own personal project.</p></details>
-        <details><summary>When does it start?</summary><p>We haven't set the date yet. RSVP and we'll tell you.</p></details>
-        <details><summary>What is Hack Club?</summary><p><a href="https://hackclub.com/">Hack Club</a> is a nonprofit and a community of teenagers who make things. It has run programs like this before, including High Seas and Summer of Making.</p></details>
+    <section class="win" id="about" aria-labelledby="about-title">
+      <div class="win__bar"><span>About Retroverse</span></div>
+      <div class="win__body about">
+        <div>
+          <h2 id="about-title">Old tech.<br>New tricks.</h2>
+          <p>Retro doesn't mean you need a computer from 1985. A browser game in four colours counts. So does a homepage with a guestbook, a chiptune written in code, or a macro pad with a rotary dial.</p>
+          <p><strong>YSWS</strong> stands for You Ship, We Ship. You put a real project out into the world, and when it's approved, something real comes back to you.</p>
+        </div>
+        <figure>
+          <img class="bitmap" src="img/computer.png" alt="A Commodore 64 home computer, drawn in black and white dots" width="440" height="236">
+          <figcaption>Commodore 64, 1982. It had 64&nbsp;KB of memory, and people still made wonderful things with it.</figcaption>
+        </figure>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="end wrap">
-    <h2>Your first tape is waiting to be earned.</h2>
-    <p>RSVP and we'll email you when Retroverse opens.</p>
-    <a class="button" href="#" data-rsvp>RSVP</a>
-  </section>
+    <section class="win" id="ideas" aria-labelledby="ideas-title">
+      <div class="win__bar"><span>Ideas</span></div>
+      <div class="win__info"><span>8 items</span><span class="js-only">pick one to open it</span></div>
+      <div class="win__body ideas">
+        <div class="ideas__head">
+          <h2 id="ideas-title">What will you make?</h2>
+          <p>It doesn't have to run on an old machine. It has to feel like it could have.</p>
+        </div>
+        <ul class="icons">
+          <li><button type="button" data-idea="idea-1" aria-pressed="true"><svg class="icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#fff" d="M5 4h6v1h-6zM4 6h8v1h-8zM4 7h3v1h-3zM9 7h3v1h-3zM4 8h2v1h-2zM7 8h2v1h-2zM10 8h2v1h-2zM4 9h2v1h-2zM7 9h2v1h-2zM10 9h2v1h-2zM4 10h3v1h-3zM9 10h3v1h-3zM4 11h8v1h-8zM5 13h6v1h-6z"/><path d="M6 0h4v1h-4zM5 1h1v1h-1zM10 1h1v1h-1zM5 2h1v1h-1zM10 2h1v1h-1zM4 3h8v1h-8zM4 4h1v1h-1zM11 4h1v1h-1zM3 5h10v1h-10zM3 6h1v1h-1zM12 6h1v1h-1zM3 7h1v1h-1zM7 7h2v1h-2zM12 7h1v1h-1zM3 8h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM12 8h1v1h-1zM3 9h1v1h-1zM6 9h1v1h-1zM9 9h1v1h-1zM12 9h1v1h-1zM3 10h1v1h-1zM7 10h2v1h-2zM12 10h1v1h-1zM3 11h1v1h-1zM12 11h1v1h-1zM3 12h10v1h-10zM4 13h1v1h-1zM11 13h1v1h-1zM2 14h12v1h-12zM2 15h12v1h-12z"/></svg><span>Text adventure</span></button></li>
+          <li><button type="button" data-idea="idea-2" aria-pressed="false"><svg class="icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#fff" d="M1 1h14v1h-14zM1 2h1v1h-1zM14 2h1v1h-1zM1 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM4 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM5 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM4 6h1v1h-1zM8 6h4v1h-4zM14 6h1v1h-1zM1 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM14 8h1v1h-1zM1 9h14v1h-14zM1 10h8v1h-8zM13 10h2v1h-2zM5 12h6v1h-6zM3 14h8v1h-8z"/><path d="M1 0h14v1h-14zM0 1h1v1h-1zM15 1h1v1h-1zM0 2h1v1h-1zM2 2h12v1h-12zM15 2h1v1h-1zM0 3h1v1h-1zM2 3h12v1h-12zM15 3h1v1h-1zM0 4h1v1h-1zM2 4h2v1h-2zM5 4h9v1h-9zM15 4h1v1h-1zM0 5h1v1h-1zM2 5h3v1h-3zM6 5h8v1h-8zM15 5h1v1h-1zM0 6h1v1h-1zM2 6h2v1h-2zM5 6h3v1h-3zM12 6h2v1h-2zM15 6h1v1h-1zM0 7h1v1h-1zM2 7h12v1h-12zM15 7h1v1h-1zM0 8h1v1h-1zM2 8h12v1h-12zM15 8h1v1h-1zM0 9h1v1h-1zM15 9h1v1h-1zM0 10h1v1h-1zM9 10h4v1h-4zM15 10h1v1h-1zM1 11h14v1h-14zM4 12h1v1h-1zM11 12h1v1h-1zM2 13h10v1h-10zM2 14h1v1h-1zM11 14h1v1h-1zM2 15h10v1h-10z"/></svg><span>Bulletin board</span></button></li>
+          <li><button type="button" data-idea="idea-3" aria-pressed="false"><svg class="icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#fff" d="M13 1h2v1h-2zM12 2h3v1h-3zM11 3h3v1h-3zM10 4h3v1h-3zM9 5h3v1h-3zM8 6h3v1h-3zM6 8h2v1h-2z"/><path d="M13 0h2v1h-2zM12 1h1v1h-1zM15 1h1v1h-1zM11 2h1v1h-1zM15 2h1v1h-1zM10 3h1v1h-1zM14 3h1v1h-1zM9 4h1v1h-1zM13 4h1v1h-1zM8 5h1v1h-1zM12 5h1v1h-1zM7 6h1v1h-1zM11 6h1v1h-1zM6 7h4v1h-4zM5 8h1v1h-1zM8 8h1v1h-1zM4 9h5v1h-5zM3 10h6v1h-6zM3 11h5v1h-5zM2 12h5v1h-5zM1 13h4v1h-4zM1 14h2v1h-2zM7 14h1v1h-1zM9 14h2v1h-2zM12 14h3v1h-3zM6 15h2v1h-2zM9 15h2v1h-2z"/></svg><span>Paint program</span></button></li>
+          <li><button type="button" data-idea="idea-4" aria-pressed="false"><svg class="icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#fff" d=""/><path d="M7 0h8v1h-8zM5 1h10v1h-10zM5 2h5v1h-5zM14 2h1v1h-1zM5 3h1v1h-1zM14 3h1v1h-1zM5 4h1v1h-1zM14 4h1v1h-1zM5 5h1v1h-1zM14 5h1v1h-1zM5 6h1v1h-1zM14 6h1v1h-1zM5 7h1v1h-1zM14 7h1v1h-1zM5 8h1v1h-1zM14 8h1v1h-1zM5 9h1v1h-1zM11 9h4v1h-4zM2 10h4v1h-4zM10 10h5v1h-5zM1 11h5v1h-5zM10 11h5v1h-5zM0 12h6v1h-6zM11 12h3v1h-3zM0 13h6v1h-6zM1 14h4v1h-4z"/></svg><span>Chiptune tracker</span></button></li>
+          <li><button type="button" data-idea="idea-5" aria-pressed="false"><svg class="icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#fff" d="M1 1h14v1h-14zM1 2h1v1h-1zM4 2h1v1h-1zM14 2h1v1h-1zM1 3h1v1h-1zM4 3h1v1h-1zM14 3h1v1h-1zM1 4h14v1h-14zM1 6h14v1h-14zM1 7h2v1h-2zM7 7h8v1h-8zM1 8h2v1h-2zM4 8h2v1h-2zM7 8h8v1h-8zM1 9h2v1h-2zM7 9h8v1h-8zM1 10h14v1h-14zM1 11h6v1h-6zM13 11h2v1h-2zM1 12h6v1h-6zM8 12h4v1h-4zM13 12h2v1h-2zM1 13h6v1h-6zM13 13h2v1h-2zM1 14h14v1h-14z"/><path d="M0 0h16v1h-16zM0 1h1v1h-1zM15 1h1v1h-1zM0 2h1v1h-1zM2 2h2v1h-2zM5 2h9v1h-9zM15 2h1v1h-1zM0 3h1v1h-1zM2 3h2v1h-2zM5 3h9v1h-9zM15 3h1v1h-1zM0 4h1v1h-1zM15 4h1v1h-1zM0 5h16v1h-16zM0 6h1v1h-1zM15 6h1v1h-1zM0 7h1v1h-1zM3 7h4v1h-4zM15 7h1v1h-1zM0 8h1v1h-1zM3 8h1v1h-1zM6 8h1v1h-1zM15 8h1v1h-1zM0 9h1v1h-1zM3 9h4v1h-4zM15 9h1v1h-1zM0 10h1v1h-1zM15 10h1v1h-1zM0 11h1v1h-1zM7 11h6v1h-6zM15 11h1v1h-1zM0 12h1v1h-1zM7 12h1v1h-1zM12 12h1v1h-1zM15 12h1v1h-1zM0 13h1v1h-1zM7 13h6v1h-6zM15 13h1v1h-1zM0 14h1v1h-1zM15 14h1v1h-1zM0 15h16v1h-16z"/></svg><span>Fake desktop</span></button></li>
+          <li><button type="button" data-idea="idea-6" aria-pressed="false"><svg class="icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#fff" d="M3 2h2v1h-2zM11 2h2v1h-2zM3 3h3v1h-3zM10 3h3v1h-3zM3 4h10v1h-10zM2 5h12v1h-12zM2 6h2v1h-2zM6 6h4v1h-4zM12 6h2v1h-2zM2 7h2v1h-2zM6 7h4v1h-4zM12 7h2v1h-2zM2 8h12v1h-12zM2 9h1v1h-1zM4 9h3v1h-3zM9 9h3v1h-3zM13 9h1v1h-1zM2 10h5v1h-5zM9 10h5v1h-5zM3 11h10v1h-10zM4 12h8v1h-8zM4 13h1v1h-1zM6 13h4v1h-4zM11 13h1v1h-1z"/><path d="M3 1h2v1h-2zM11 1h2v1h-2zM2 2h1v1h-1zM5 2h1v1h-1zM10 2h1v1h-1zM13 2h1v1h-1zM2 3h1v1h-1zM6 3h4v1h-4zM13 3h1v1h-1zM2 4h1v1h-1zM13 4h1v1h-1zM1 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM4 6h2v1h-2zM10 6h2v1h-2zM14 6h1v1h-1zM1 7h1v1h-1zM4 7h2v1h-2zM10 7h2v1h-2zM14 7h1v1h-1zM1 8h1v1h-1zM14 8h1v1h-1zM1 9h1v1h-1zM3 9h1v1h-1zM7 9h2v1h-2zM12 9h1v1h-1zM14 9h1v1h-1zM1 10h1v1h-1zM7 10h2v1h-2zM14 10h1v1h-1zM2 11h1v1h-1zM13 11h1v1h-1zM3 12h1v1h-1zM12 12h1v1h-1zM3 13h1v1h-1zM5 13h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM3 14h2v1h-2zM6 14h4v1h-4zM11 14h2v1h-2z"/></svg><span>Virtual pet</span></button></li>
+          <li><button type="button" data-idea="idea-7" aria-pressed="false"><svg class="icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#fff" d="M5 1h2v1h-2zM8 1h1v1h-1zM10 1h1v1h-1zM3 2h2v1h-2zM6 2h2v1h-2zM9 2h2v1h-2zM12 2h1v1h-1zM2 3h3v1h-3zM6 3h2v1h-2zM9 3h2v1h-2zM12 3h2v1h-2zM1 5h3v1h-3zM5 5h3v1h-3zM9 5h3v1h-3zM13 5h2v1h-2zM1 6h3v1h-3zM5 6h3v1h-3zM9 6h3v1h-3zM13 6h2v1h-2zM1 8h3v1h-3zM5 8h3v1h-3zM9 8h3v1h-3zM13 8h2v1h-2zM1 9h3v1h-3zM5 9h3v1h-3zM9 9h3v1h-3zM13 9h2v1h-2zM2 11h3v1h-3zM6 11h2v1h-2zM9 11h2v1h-2zM12 11h2v1h-2zM3 12h2v1h-2zM6 12h2v1h-2zM9 12h2v1h-2zM12 12h1v1h-1zM5 13h2v1h-2zM8 13h1v1h-1zM10 13h1v1h-1z"/><path d="M5 0h6v1h-6zM3 1h2v1h-2zM7 1h1v1h-1zM9 1h1v1h-1zM11 1h2v1h-2zM2 2h1v1h-1zM5 2h1v1h-1zM8 2h1v1h-1zM11 2h1v1h-1zM13 2h1v1h-1zM1 3h1v1h-1zM5 3h1v1h-1zM8 3h1v1h-1zM11 3h1v1h-1zM14 3h1v1h-1zM1 4h14v1h-14zM0 5h1v1h-1zM4 5h1v1h-1zM8 5h1v1h-1zM12 5h1v1h-1zM15 5h1v1h-1zM0 6h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM12 6h1v1h-1zM15 6h1v1h-1zM0 7h16v1h-16zM0 8h1v1h-1zM4 8h1v1h-1zM8 8h1v1h-1zM12 8h1v1h-1zM15 8h1v1h-1zM0 9h1v1h-1zM4 9h1v1h-1zM8 9h1v1h-1zM12 9h1v1h-1zM15 9h1v1h-1zM1 10h14v1h-14zM1 11h1v1h-1zM5 11h1v1h-1zM8 11h1v1h-1zM11 11h1v1h-1zM14 11h1v1h-1zM2 12h1v1h-1zM5 12h1v1h-1zM8 12h1v1h-1zM11 12h1v1h-1zM13 12h1v1h-1zM3 13h2v1h-2zM7 13h1v1h-1zM9 13h1v1h-1zM11 13h2v1h-2zM5 14h6v1h-6z"/></svg><span>Home page</span></button></li>
+          <li><button type="button" data-idea="idea-8" aria-pressed="false"><svg class="icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#fff" d="M3 4h10v1h-10zM3 5h1v1h-1zM12 5h1v1h-1zM3 6h1v1h-1zM5 6h2v1h-2zM12 6h1v1h-1zM3 7h1v1h-1zM12 7h1v1h-1zM3 8h1v1h-1zM12 8h1v1h-1zM3 9h1v1h-1zM12 9h1v1h-1zM3 10h1v1h-1zM12 10h1v1h-1zM3 11h1v1h-1zM12 11h1v1h-1zM3 12h10v1h-10z"/><path d="M4 1h1v1h-1zM7 1h1v1h-1zM10 1h1v1h-1zM4 2h1v1h-1zM7 2h1v1h-1zM10 2h1v1h-1zM2 3h12v1h-12zM2 4h1v1h-1zM13 4h1v1h-1zM0 5h3v1h-3zM4 5h8v1h-8zM13 5h3v1h-3zM2 6h1v1h-1zM4 6h1v1h-1zM7 6h5v1h-5zM13 6h1v1h-1zM2 7h1v1h-1zM4 7h8v1h-8zM13 7h1v1h-1zM0 8h3v1h-3zM4 8h8v1h-8zM13 8h3v1h-3zM2 9h1v1h-1zM4 9h8v1h-8zM13 9h1v1h-1zM2 10h1v1h-1zM4 10h8v1h-8zM13 10h1v1h-1zM0 11h3v1h-3zM4 11h8v1h-8zM13 11h3v1h-3zM2 12h1v1h-1zM13 12h1v1h-1zM2 13h12v1h-12zM4 14h1v1h-1zM7 14h1v1h-1zM10 14h1v1h-1zM4 15h1v1h-1zM7 15h1v1h-1zM10 15h1v1h-1z"/></svg><span>Hardware</span></button></li>
+        </ul>
+        <div class="note" aria-live="polite">
+          <article id="idea-1">
+            <h3>Text adventure</h3>
+            <p>A dark room, a lamp, and a parser that understands GO NORTH and not much else.</p>
+            <p class="note__start"><b>Start with:</b> three rooms and one locked door.</p>
+          </article>
+          <article id="idea-2">
+            <h3>Dial-up bulletin board</h3>
+            <p>A message board you reach from a terminal, with menus drawn in text characters.</p>
+            <p class="note__start"><b>Start with:</b> a welcome screen and one board people can post to.</p>
+          </article>
+          <article id="idea-3">
+            <h3>Black and white paint program</h3>
+            <p>Square pixels, fill patterns, a spray can, and an undo that only goes back once.</p>
+            <p class="note__start"><b>Start with:</b> a canvas and a pencil.</p>
+          </article>
+          <article id="idea-4">
+            <h3>Chiptune tracker</h3>
+            <p>Square waves, a noise channel, and notes typed into columns.</p>
+            <p class="note__start"><b>Start with:</b> one channel that loops eight notes.</p>
+          </article>
+          <article id="idea-5">
+            <h3>A desktop in the browser</h3>
+            <p>Grey windows you can drag, a calculator that works, an error box that doesn't help.</p>
+            <p class="note__start"><b>Start with:</b> one window you can drag around.</p>
+          </article>
+          <article id="idea-6">
+            <h3>Virtual pet</h3>
+            <p>A small creature on a small screen that sulks when you forget about it.</p>
+            <p class="note__start"><b>Start with:</b> a face that gets hungry.</p>
+          </article>
+          <article id="idea-7">
+            <h3>Personal home page</h3>
+            <p>Tiled background, guestbook, webring, forever under construction.</p>
+            <p class="note__start"><b>Start with:</b> one page about something you love.</p>
+          </article>
+          <article id="idea-8">
+            <h3>Hardware</h3>
+            <p>A macro pad with a dial, a speaker inside a cassette shell, a handheld you solder yourself.</p>
+            <p class="note__start"><b>Start with:</b> three keys and a microcontroller.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="win" id="how" aria-labelledby="how-title">
+      <div class="win__bar"><span>How it works</span></div>
+      <div class="win__body">
+        <h2 id="how-title">Three steps, no tricks</h2>
+        <ol class="steps">
+          <li>
+            <span class="steps__num">01</span>
+            <h3>Get inspired</h3>
+            <p>Choose an era or a piece of retro technology to start from.</p>
+          </li>
+          <li>
+            <span class="steps__num">02</span>
+            <h3>Build it</h3>
+            <p>Make your own modern take on it. Copying the old thing exactly isn't the point.</p>
+          </li>
+          <li>
+            <span class="steps__num">03</span>
+            <h3>Show it off</h3>
+            <p>Share what you made and follow the official YSWS reward requirements.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="win" id="shop" aria-labelledby="shop-title">
+      <div class="win__bar"><span>The shop</span></div>
+      <div class="win__info"><span>Still being stocked</span></div>
+      <div class="win__body">
+        <h2 id="shop-title">Things worth shipping for</h2>
+        <p>These are examples of the kind of gear we mean. The final list isn't set yet.</p>
+        <ul class="shelf">
+          <li><img class="bitmap" src="img/handheld.png" alt="A handheld game console" width="240" height="200" loading="lazy"><h3>Handhelds</h3></li>
+          <li><img class="bitmap" src="img/instant.png" alt="An instant camera" width="240" height="200" loading="lazy"><h3>Instant cameras</h3></li>
+          <li><img class="bitmap" src="img/walkman.png" alt="A portable cassette player" width="240" height="200" loading="lazy"><h3>Cassette players</h3></li>
+          <li><img class="bitmap" src="img/camera.png" alt="A 35mm film camera" width="240" height="200" loading="lazy"><h3>Film cameras</h3></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="win win--narrow" id="faq" aria-labelledby="faq-title">
+      <div class="win__bar"><span>Questions</span></div>
+      <div class="win__body faq">
+        <h2 id="faq-title">Before you ask</h2>
+        <details><summary>What's a YSWS?</summary><p>You Ship, We Ship. It's a kind of Hack Club program: you make a project, share it, and get something back for it.</p></details>
+        <details><summary>Who can join?</summary><p>Hack Club programs are for teenagers, usually 13 to 18. Check the official Retroverse rules for the details.</p></details>
+        <details><summary>Does it cost anything?</summary><p>No, joining is free.</p></details>
+        <details><summary>What counts as retro?</summary><p>The look (pixels, beige plastic, old type), a limit you set yourself (four colours, text only, a tiny file size) or real old tech. If you're not sure, ask in the Slack channel.</p></details>
+        <details><summary>Does it have to be a game?</summary><p>No. Websites, apps, command line tools, music software and hardware can all be retro.</p></details>
+        <details><summary>I've never really coded. Is that okay?</summary><p>Yes. A plain HTML page made to look like 1997 is a good first project, and people on Slack will help when you get stuck.</p></details>
+        <details><summary>When does it start?</summary><p>The date isn't announced yet. RSVP and you'll hear about it.</p></details>
+      </div>
+    </section>
+
+    <section class="alert" id="rsvp" aria-labelledby="rsvp-title">
+      <div class="alert__inner">
+        <img src="favicon.svg" alt="" width="64" height="64">
+        <div>
+          <h2 id="rsvp-title">Pick up the phone.</h2>
+          <p>RSVP so you hear when Retroverse opens. Questions go in the Slack channel.</p>
+          <div class="actions">
+            <a class="btn" href="https://hackclub.enterprise.slack.com/archives/C0CMKPA6G2D" data-slack>Ask on Slack</a>
+            <a class="btn btn--default" href="https://rsvp.soon.it/retroverse/" data-rsvp>RSVP</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Retroverse is a <a href="https://hackclub.com/">Hack Club</a> YSWS. <a href="https://github.com/TheAbdullahSaleem/Retroverse">Source code</a></p>
+      <p class="credits">
+        Photos, cut out and dithered to black and white:
+        <a href="https://www.flickr.com/photos/14829735@N00/52816405092">computer</a> by dullhunk, public domain;
+        <a href="https://www.rawpixel.com/image/6111533/photo-image-public-domain-vintage-technology">handheld</a> and
+        <a href="https://www.rawpixel.com/image/6113744/photo-image-polaroid-frame-public-domain">instant camera</a> from rawpixel, CC0;
+        <a href="https://www.flickr.com/photos/40781985@N08/53387861781">cassette player</a> by Norisa1 and
+        <a href="https://www.flickr.com/photos/7467877@N07/13625372544">film camera</a> by CapCase,
+        <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.
+        Product names belong to their owners, who are not involved with this program.
+      </p>
+    </footer>
+
+  </div>
 </main>
-
-<footer class="footer wrap">
-  <p>Retroverse is a <a href="https://hackclub.com/">Hack Club</a> program. <a href="https://github.com/TheAbdullahSaleem/Retroverse">Source code</a></p>
-  <p class="credits">
-    Photos (resized; some backgrounds cleaned):
-    <a href="https://www.flickr.com/photos/14829735@N00/52816405092">computer</a> by dullhunk, public domain;
-    <a href="https://www.rawpixel.com/image/6111533/photo-image-public-domain-vintage-technology">handheld</a> and
-    <a href="https://www.rawpixel.com/image/6113744/photo-image-polaroid-frame-public-domain">instant camera</a> from rawpixel, CC0;
-    <a href="https://www.flickr.com/photos/40781985@N08/53387861781">Walkman</a> by Norisa1,
-    <a href="https://www.flickr.com/photos/7467877@N07/13625372544">film camera</a> by CapCase and
-    <a href="https://www.flickr.com/photos/190213398@N06/51925161734">floppy disk</a> by 30pincom,
-    <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.
-    Product names belong to their owners, who are not involved with this program.
-  </p>
-</footer>
 
 <script src="script.js"></script>
 </body>

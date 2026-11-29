@@ -1,35 +1,66 @@
 // Retroverse
 
-// Paste the RSVP link here and every RSVP button will use it.
+// The two links. Change them here and every button follows.
+// (index.html has the same ones, for anyone browsing without JavaScript.)
 var RSVP_URL = "https://rsvp.soon.it/retroverse/";
+var SLACK_URL = "https://hackclub.enterprise.slack.com/archives/C0CMKPA6G2D";
 
-// RSVP buttons
-var statusTimer;
+document.documentElement.classList.add("js");
 
-Array.prototype.forEach.call(document.querySelectorAll("[data-rsvp]"), function (button) {
-  if (RSVP_URL) {
-    button.href = RSVP_URL;
-    return;
-  }
-  button.addEventListener("click", function (event) {
-    event.preventDefault();
-    var box = document.getElementById("status");
-    box.textContent = "RSVPs aren't open yet. Check back soon.";
-    clearTimeout(statusTimer);
-    statusTimer = setTimeout(function () { box.textContent = ""; }, 3000);
-  });
-});
+document.querySelectorAll("[data-rsvp]").forEach(function (link) { link.href = RSVP_URL; });
+document.querySelectorAll("[data-slack]").forEach(function (link) { link.href = SLACK_URL; });
 
-// "pick one for me" highlights an idea from the list
+// menu bar clock
 (function () {
-  var rows = document.querySelectorAll(".ideas__list li");
-  var current = -1;
-  document.getElementById("pick").addEventListener("click", function () {
-    var next;
-    do { next = Math.floor(Math.random() * rows.length); } while (next === current);
-    if (current >= 0) rows[current].classList.remove("picked");
-    current = next;
-    rows[current].classList.add("picked");
-    rows[current].scrollIntoView({ block: "nearest" });
+  var clock = document.getElementById("clock");
+  function tick() {
+    clock.textContent = new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  }
+  tick();
+  setInterval(tick, 10000);
+})();
+
+// ideas window: open whichever icon was clicked
+(function () {
+  var icons = document.querySelectorAll("[data-idea]");
+
+  function open(icon) {
+    icons.forEach(function (other) {
+      var chosen = other === icon;
+      other.setAttribute("aria-pressed", chosen);
+      document.getElementById(other.dataset.idea).classList.toggle("is-open", chosen);
+    });
+  }
+
+  icons.forEach(function (icon) {
+    icon.addEventListener("click", function () {
+      open(icon);
+      // on a narrow screen the note sits under the icons, so bring it into view
+      var note = document.getElementById(icon.dataset.idea);
+      if (note.getBoundingClientRect().bottom > window.innerHeight) {
+        note.scrollIntoView({ block: "nearest" });
+      }
+    });
+  });
+
+  open(icons[0]);
+})();
+
+// the computer watches your mouse
+(function () {
+  var mascot = document.querySelector(".mascot");
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!mascot || still || !window.matchMedia("(pointer: fine)").matches) return;
+
+  var eyes = mascot.querySelector(".eyes");
+  window.addEventListener("pointermove", function (event) {
+    var box = eyes.getBoundingClientRect();
+    var dx = event.clientX - (box.left + box.width / 2);
+    var dy = event.clientY - (box.top + box.height / 2);
+    var far = Math.hypot(dx, dy) || 1;
+    var reach = Math.min(far / 60, 6);
+    eyes.querySelectorAll(".eye").forEach(function (eye) {
+      eye.style.transform = "translate(" + (dx / far) * reach + "px, " + (dy / far) * reach + "px)";
+    });
   });
 })();
