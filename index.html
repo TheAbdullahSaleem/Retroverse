@@ -2,403 +2,261 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Retroverse · Owner's Manual · Hack Club</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>~*~ RETROVERSE ~*~ a Hack Club YSWS</title>
   <meta name="description" content="Make something that feels old, and we'll send you something old. A Hack Club YSWS for teens." />
-  <meta name="theme-color" content="#f1ebdd" />
+  <meta name="theme-color" content="#000033" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Retroverse" />
+  <meta property="og:title" content="RETROVERSE" />
   <meta property="og:description" content="Make something that feels old, and we'll send you something old. A Hack Club YSWS for teens." />
   <meta property="og:image" content="og.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Kalam:wght@400;700&family=VT323&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<a class="hc-flag" href="https://hackclub.com/" aria-label="Hack Club">
+  <img src="https://assets.hackclub.com/flag-orpheus-top.svg" alt="Hack Club" width="110" height="55" />
+</a>
 
-  <!-- ============ TOP BAR ============ -->
-  <header class="topbar">
-    <a class="brand" href="#top" aria-label="Retroverse, back to top">
-      <span class="brand__mark" aria-hidden="true"></span>
-      <span class="brand__name">Retroverse</span>
-    </a>
+<div class="page" id="top">
 
-    <nav class="topbar__nav" aria-label="Chapters">
-      <a href="#about"><span>1</span>Intro</a>
-      <a href="#how"><span>2</span>How it works</a>
-      <a href="#ideas"><span>3</span>Ideas</a>
-      <a href="#shop"><span>4</span>Shop</a>
-      <a href="#faq"><span>5</span>FAQ</a>
-    </nav>
-
-    <div class="topbar__right">
-      <button class="toggle" type="button" data-toggle="snd" aria-pressed="false">Sound <span class="toggle__state">off</span></button>
-      <a class="key key--small key--red" href="#" data-rsvp>RSVP</a>
-      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel">Menu</button>
-    </div>
-
-    <div class="menu-panel" id="menuPanel" hidden>
-      <a href="#about"><span>1</span>Intro</a>
-      <a href="#how"><span>2</span>How it works</a>
-      <a href="#ideas"><span>3</span>Ideas</a>
-      <a href="#shop"><span>4</span>Shop</a>
-      <a href="#faq"><span>5</span>FAQ</a>
-      <button class="toggle" type="button" data-toggle="snd" aria-pressed="false">Sound <span class="toggle__state">off</span></button>
-    </div>
+  <!-- ===== the big title ===== -->
+  <header class="masthead">
+    <p class="masthead__hi">~*~ welcome to ~*~</p>
+    <h1 class="wordart">RETROVERSE</h1>
+    <p class="masthead__sub">a <a href="https://hackclub.com/">Hack Club</a> YSWS for teens</p>
+    <marquee class="ticker" scrollamount="5" behavior="scroll">
+      ★ make something that feels OLD and we'll send you something OLD ★ RSVP now by signing the guestbook ★ it's free!! ★ ages 13-18 ★ any skill level ★
+    </marquee>
   </header>
 
-  <a class="hc-flag" href="https://hackclub.com/" aria-label="Hack Club">
-    <img src="https://assets.hackclub.com/flag-orpheus-top.svg" alt="Hack Club" width="120" height="60" />
-  </a>
+  <!-- ===== buttons ===== -->
+  <nav class="navbar" aria-label="Main">
+    <a class="btn95" href="#about">What is this?</a>
+    <a class="btn95" href="#how">How it works</a>
+    <a class="btn95" href="#ideas">Ideas</a>
+    <a class="btn95" href="#shop">Shop</a>
+    <a class="btn95" href="#faq">FAQ</a>
+    <a class="btn95 btn95--hot" href="#guestbook">RSVP!</a>
+  </nav>
 
-  <main id="top">
+  <div class="layout">
 
-    <!-- ============ COVER ============ -->
-    <section class="cover">
-      <div class="cover__meta">
-        <span>A Hack Club YSWS</span>
-        <span>Model RV-87</span>
-        <span>Ages 13–18</span>
-      </div>
+    <!-- ===== main content ===== -->
+    <main class="content">
 
-      <div class="cover__grid">
-        <div class="cover__copy">
-          <p class="cover__kicker">Owner's Manual</p>
-          <h1 class="cover__title">Retroverse</h1>
-          <p class="cover__tag">Make something that feels old.<br />We'll send you something old.</p>
-          <p class="cover__lede">
-            Build a project with an old-school vibe, like a text adventure, a fake Windows 95
-            or a chiptune maker. Ship it, and trade the hours you put in for real retro gear.
-          </p>
-          <div class="cover__ctas">
-            <a class="key key--red key--big" href="#" data-rsvp>RSVP <span aria-hidden="true">↵</span></a>
-            <a class="textlink" href="#about">read the manual ↓</a>
-          </div>
-          <p class="pen pen--free">it's free!! ← <u>for real</u></p>
-        </div>
+      <section id="welcome">
+        <h2>Hi! Welcome to Retroverse!</h2>
+        <p>
+          Retroverse is a <b>Hack Club YSWS</b>. You build a project that looks, sounds or works
+          like it came from the '70s, '80s or '90s, you ship it, and we send you real retro gear
+          for the hours you put in.
+        </p>
+        <p>
+          It's <b>free</b>, it's for anyone <b>13 to 18</b>, and you don't need to know how to code
+          yet. Read the stuff below and then <a href="#guestbook">sign our guestbook</a> to RSVP!
+        </p>
+      </section>
 
-        <figure class="cover__art">
-          <p class="pen pen--computer">this one works,<br />tap it &amp; type "help"</p>
-          <button class="computer-btn" type="button" data-open-terminal aria-label="Open the terminal">
-            <svg class="computer" viewBox="0 0 420 400" aria-hidden="true">
-              <defs>
-                <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="2" fill="rgba(255,255,255,0.045)" /></pattern>
-                <pattern id="vent" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="3" height="6" fill="#1d1b18" opacity=".55" /></pattern>
-              </defs>
-              <!-- monitor -->
-              <rect x="66" y="28" width="290" height="238" rx="16" fill="#b9af96" />
-              <rect x="58" y="20" width="290" height="238" rx="16" fill="#ddd5c0" stroke="#1d1b18" stroke-width="4" />
-              <rect x="84" y="44" width="238" height="168" rx="12" fill="#bfb59c" stroke="#1d1b18" stroke-width="3" />
-              <rect class="scr-bg" x="98" y="56" width="210" height="144" rx="10" />
-              <rect x="98" y="56" width="210" height="144" rx="10" fill="url(#scan)" />
-              <path d="M110 66 q40 -5 76 0" stroke="rgba(255,255,255,0.14)" stroke-width="5" fill="none" stroke-linecap="round" />
-              <g font-family="VT323, monospace" font-size="19">
-                <text class="scr-fg" x="112" y="88" id="scrHead">RETROVERSE RV-87</text>
-                <text class="scr-dim" x="112" y="110">(C) HACK CLUB</text>
-                <text class="scr-fg" x="112" y="142" id="screenLine1">&gt; </text>
-                <text class="scr-fg" x="112" y="164" id="screenLine2"></text>
-                <rect class="scr-fg cursor" id="cursor" x="128" y="129" width="10" height="16" />
-              </g>
-              <rect x="96" y="226" width="40" height="16" fill="url(#vent)" />
-              <rect x="226" y="228" width="92" height="9" rx="2" fill="#1d1b18" />
-              <circle cx="320" cy="244" r="5" fill="#d2422d" stroke="#1d1b18" stroke-width="2" />
-              <text x="150" y="240" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#1d1b18" letter-spacing="1">RETROVERSE</text>
-              <!-- stand -->
-              <path d="M170 258 h70 l10 36 h-90 z" fill="#cfc6b0" stroke="#1d1b18" stroke-width="4" stroke-linejoin="round" />
-              <!-- keyboard -->
-              <rect x="56" y="306" width="330" height="70" rx="8" fill="#b9af96" />
-              <rect x="48" y="298" width="330" height="70" rx="8" fill="#ddd5c0" stroke="#1d1b18" stroke-width="4" />
-              <g fill="#efe9da" stroke="#1d1b18" stroke-width="2.5">
-                <rect x="64" y="311" width="24" height="16" rx="3"/><rect x="93" y="311" width="24" height="16" rx="3"/><rect x="122" y="311" width="24" height="16" rx="3"/><rect x="151" y="311" width="24" height="16" rx="3"/><rect x="180" y="311" width="24" height="16" rx="3"/><rect x="209" y="311" width="24" height="16" rx="3"/><rect x="238" y="311" width="24" height="16" rx="3"/><rect x="267" y="311" width="24" height="16" rx="3"/><rect x="296" y="311" width="24" height="16" rx="3"/>
-                <rect x="325" y="311" width="38" height="16" rx="3" fill="#b9af96"/>
-                <rect x="64" y="335" width="38" height="16" rx="3" fill="#b9af96"/><rect x="107" y="335" width="176" height="16" rx="3"/><rect x="288" y="335" width="28" height="16" rx="3"/><rect x="321" y="335" width="42" height="16" rx="3" fill="#d2422d"/>
-              </g>
-              <!-- mouse -->
-              <path d="M386 330 C 408 330, 408 294, 384 286 S 362 254, 350 244" fill="none" stroke="#1d1b18" stroke-width="3" stroke-linecap="round" />
-              <rect x="372" y="328" width="32" height="44" rx="12" fill="#ddd5c0" stroke="#1d1b18" stroke-width="4" transform="rotate(8 388 350)" />
-              <line x1="374" y1="345" x2="404" y2="349" stroke="#1d1b18" stroke-width="3" />
-            </svg>
-          </button>
-          <div class="screens" role="group" aria-label="Screen colour">
-            <span class="screens__k">Screen</span>
-            <button type="button" data-screen="green" aria-pressed="true">Green</button>
-            <button type="button" data-screen="amber" aria-pressed="false">Amber</button>
-            <button type="button" data-screen="white" aria-pressed="false">White</button>
-          </div>
-          <figcaption class="fig">Fig. 1. The Retroverse, fully assembled.</figcaption>
-        </figure>
-      </div>
-    </section>
+      <hr />
 
-    <!-- ============ 1. INTRO ============ -->
-    <section class="chapter" id="about">
-      <header class="chapter__head">
-        <span class="chapter__no">1</span>
-        <h2>Introduction</h2>
-        <span class="chapter__page">p. 1</span>
-      </header>
+      <section id="about">
+        <h2><span class="bullet" aria-hidden="true">►</span> What is this?</h2>
+        <p>
+          YSWS stands for <b>You Ship, We Ship</b>. You make something and put it online, and Hack
+          Club ships you something real in return. Hack Club has done a bunch of these before, like
+          High Seas, Summer of Making and onekey.
+        </p>
+        <p>
+          The Retroverse twist: your project has to have an <i>old-school vibe</i>. It doesn't need
+          to run on an actual old computer. A website that looks like Windows 3.1 counts. So does a
+          game that fits in 64 KB, a chiptune maker, or an Arduino stuffed inside a cassette.
+        </p>
+        <p><a class="top" href="#top">[back to top]</a></p>
+      </section>
 
-      <div class="intro">
-        <div class="intro__text">
-          <h3 class="lead">What's a YSWS?</h3>
-          <p>
-            It stands for <mark>You Ship, We Ship</mark>. You build something and put it online,
-            and Hack Club sends you something real in return. There have been a bunch of these
-            already, like High Seas, Summer of Making and onekey.
-          </p>
-          <p>
-            The twist with Retroverse: your project has to <mark>feel like it's from the '70s, '80s
-            or '90s</mark>. It doesn't need to run on an actual old computer. A website that looks
-            like Windows 3.1 counts. So does a game that fits in 64&nbsp;KB, or an Arduino stuffed
-            inside a cassette.
-          </p>
-          <p class="pen pen--intro">basically: build stuff → get stuff</p>
-        </div>
+      <hr />
 
-        <aside class="specs">
-          <h3 class="specs__title">Specifications</h3>
-          <dl>
-            <div><dt>Who</dt><dd>anyone 13 to 18</dd></div>
-            <div><dt>Cost</dt><dd>free</dd></div>
-            <div><dt>Skill</dt><dd>any, beginners welcome</dd></div>
-            <div><dt>Projects</dt><dd>as many as you want</dd></div>
-            <div><dt>Era</dt><dd>'70s to around 2000</dd></div>
-          </dl>
-        </aside>
-      </div>
-      <span class="coffee" aria-hidden="true"></span>
-    </section>
+      <section id="how">
+        <h2><span class="bullet" aria-hidden="true">►</span> How does it work?</h2>
+        <table class="steps">
+          <thead>
+            <tr><th>Step 1</th><th>Step 2</th><th>Step 3</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-step="Step 1"><b>Build it!</b><br />Make something that feels old. Keep <a href="https://hackatime.hackclub.com">Hackatime</a> running while you code so your hours count.</td>
+              <td data-step="Step 2"><b>Ship it!</b><br />Put the code on GitHub, get a demo online that anyone can try, and write a README.</td>
+              <td data-step="Step 3"><b>Get stuff!</b><br />When your project gets approved, your hours turn into <b>tapes</b>. Spend them in the shop.</td>
+            </tr>
+          </tbody>
+        </table>
 
-    <!-- ============ 2. HOW IT WORKS ============ -->
-    <section class="chapter" id="how">
-      <header class="chapter__head">
-        <span class="chapter__no">2</span>
-        <h2>How it works</h2>
-        <span class="chapter__page">p. 2</span>
-      </header>
-
-      <ol class="steps">
-        <li class="step">
-          <svg class="step__fig" viewBox="0 0 120 90" aria-hidden="true">
-            <rect x="14" y="10" width="92" height="60" rx="5" fill="#ddd5c0" stroke="#1d1b18" stroke-width="3"/>
-            <rect x="24" y="18" width="72" height="42" rx="3" fill="#0f1a12"/>
-            <text x="30" y="36" font-family="VT323, monospace" font-size="13" fill="#7cf29a">&gt; make</text>
-            <rect x="30" y="42" width="7" height="10" fill="#7cf29a"/>
-            <rect x="40" y="70" width="40" height="10" fill="#cfc6b0" stroke="#1d1b18" stroke-width="3"/>
-          </svg>
-          <p class="step__label">Step 1</p>
-          <h3>Build it</h3>
-          <p>Make something with an old-school feel. Keep <a href="https://hackatime.hackclub.com" target="_blank" rel="noopener">Hackatime</a> running while you code so your hours get counted.</p>
-        </li>
-        <li class="step">
-          <svg class="step__fig" viewBox="0 0 120 90" aria-hidden="true">
-            <rect x="30" y="8" width="60" height="70" rx="4" fill="#3c4655" stroke="#1d1b18" stroke-width="3"/>
-            <rect x="42" y="8" width="34" height="22" fill="#c9cdd1" stroke="#1d1b18" stroke-width="3"/>
-            <rect x="64" y="12" width="7" height="14" fill="#1d1b18"/>
-            <rect x="38" y="40" width="44" height="32" fill="#f7f2e6" stroke="#1d1b18" stroke-width="3"/>
-            <text x="60" y="61" text-anchor="middle" font-family="Kalam, cursive" font-size="13" fill="#2546a8">ship it</text>
-          </svg>
-          <p class="step__label">Step 2</p>
-          <h3>Ship it</h3>
-          <p>Put the code on GitHub, get a demo online that anyone can try, and write a README so people know what it is.</p>
-        </li>
-        <li class="step">
-          <svg class="step__fig" viewBox="0 0 120 90" aria-hidden="true">
-            <path d="M18 34 h84 v44 h-84 z" fill="#c9a875" stroke="#1d1b18" stroke-width="3" stroke-linejoin="round"/>
-            <path d="M18 34 l12 -18 h60 l12 18" fill="#dcc08f" stroke="#1d1b18" stroke-width="3" stroke-linejoin="round"/>
-            <path d="M54 34 v44 M66 34 v44" stroke="#d2422d" stroke-width="5"/>
-            <path d="M30 70 v-14 M26 60 l4 -5 l4 5 M40 70 v-14 M36 60 l4 -5 l4 5" fill="none" stroke="#1d1b18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <p class="step__label">Step 3</p>
-          <h3>Get stuff</h3>
-          <p>Once your project's approved, your hours turn into <strong>tapes</strong>. Spend them in the shop and we'll mail it to you.</p>
-        </li>
-      </ol>
-
-      <div class="form">
-        <div class="form__head">
-          <h3>Before you ship, check that:</h3>
-          <span class="form__score" aria-live="polite"><span id="checkCount">0</span> / 5</span>
-        </div>
-        <ul class="checks">
-          <li><label><input type="checkbox" /><span class="box" aria-hidden="true"></span>it actually feels retro</label></li>
-          <li><label><input type="checkbox" /><span class="box" aria-hidden="true"></span>the code is public on GitHub</label></li>
-          <li><label><input type="checkbox" /><span class="box" aria-hidden="true"></span>there's a demo link people can try</label></li>
-          <li><label><input type="checkbox" /><span class="box" aria-hidden="true"></span>the README says what it is and how to run it</label></li>
-          <li><label><input type="checkbox" /><span class="box" aria-hidden="true"></span>your hours are on Hackatime</label></li>
+        <h3>Before you ship, make sure:</h3>
+        <ul class="checklist">
+          <li><label><input type="checkbox" /> it actually feels retro</label></li>
+          <li><label><input type="checkbox" /> the code is public on GitHub</label></li>
+          <li><label><input type="checkbox" /> there's a demo link people can try</label></li>
+          <li><label><input type="checkbox" /> the README says what it is and how to run it</label></li>
+          <li><label><input type="checkbox" /> your hours are on Hackatime</label></li>
         </ul>
-        <p class="form__foot">Form RV-2 · keep for your records</p>
-      </div>
-    </section>
+        <p class="small">(<span id="checkCount">0</span> out of 5 done. we'll remember these for you)</p>
+        <p><a class="top" href="#top">[back to top]</a></p>
+      </section>
 
-    <!-- ============ 3. IDEAS ============ -->
-    <section class="chapter" id="ideas">
-      <header class="chapter__head">
-        <span class="chapter__no">3</span>
-        <h2>Software library</h2>
-        <span class="chapter__page">p. 3</span>
-      </header>
+      <hr />
 
-      <p class="chapter__intro">Stuck on what to make? These are all things people really built on old computers. Steal one, mix two, or do your own thing.</p>
+      <section id="ideas">
+        <h2><span class="bullet" aria-hidden="true">►</span> Ideas!!</h2>
+        <p>Don't know what to make? Here's some stuff people really made on old computers:</p>
+        <ul class="ideas">
+          <li><b>A text adventure</b>: "You are in a dark room." Type GO NORTH, pick up a lamp, get eaten by something.</li>
+          <li><b>A dial-up BBS</b>: a message board you connect to from a terminal, with ASCII art menus.</li>
+          <li><b>A black and white paint program</b>: dithered fill patterns, a pencil, a spray can.</li>
+          <li><b>A chiptune maker</b>: square waves and a noise channel. Bleep bloop.</li>
+          <li><b>A fake Windows 3.1</b>: grey windows you can drag around and a calculator that works.</li>
+          <li><b>A virtual pet</b>: a little pixel guy who gets sad if you forget to feed him.</li>
+          <li><b>A homepage like this one</b> <span class="new">NEW!</span>: tiled backgrounds, a guestbook, a webring.</li>
+          <li><b>Hardware</b>: a macropad with a rotary dial, a speaker inside a cassette case.</li>
+        </ul>
 
-      <ul class="disks">
-        <li class="disk" style="--body: #2a2826">
-          <div class="disk__shell" aria-hidden="true"><span class="disk__shutter"></span><span class="disk__label"><b>Text adventure</b><i>1979</i></span></div>
-          <p>"You are in a dark room." Type GO NORTH, pick up a lamp, get eaten by something. Just a parser and a lot of writing.</p>
-        </li>
-        <li class="disk" style="--body: #3c4655">
-          <div class="disk__shell" aria-hidden="true"><span class="disk__shutter"></span><span class="disk__label"><b>Dial-up BBS</b><i>1984</i></span></div>
-          <p>A message board you connect to from a terminal, with ASCII art menus and a little chat room.</p>
-        </li>
-        <li class="disk" style="--body: #cfc6b0">
-          <div class="disk__shell" aria-hidden="true"><span class="disk__shutter"></span><span class="disk__label"><b>1-bit paint app</b><i>1984</i></span></div>
-          <p>Black and white only. Dithered fill patterns, a pencil, a spray can and a zoom tool.</p>
-        </li>
-        <li class="disk" style="--body: #b8392a">
-          <div class="disk__shell" aria-hidden="true"><span class="disk__shutter"></span><span class="disk__label"><b>Chiptune tracker</b><i>1987</i></span></div>
-          <p>Make music with square waves and a noise channel by typing notes into columns.</p>
-        </li>
-        <li class="disk" style="--body: #2a2826">
-          <div class="disk__shell" aria-hidden="true"><span class="disk__shutter"></span><span class="disk__label"><b>Fake Windows 3.1</b><i>1992</i></span></div>
-          <p>Grey windows you can drag around, a calculator that works, and a fake error message for fun.</p>
-        </li>
-        <li class="disk" style="--body: #3c4655">
-          <div class="disk__shell" aria-hidden="true"><span class="disk__shutter"></span><span class="disk__label"><b>Virtual pet</b><i>1996</i></span></div>
-          <p>A tiny pixel creature that gets hungry and sad if you forget about it.</p>
-        </li>
-        <li class="disk" style="--body: #cfc6b0">
-          <div class="disk__shell" aria-hidden="true"><span class="disk__shutter"></span><span class="disk__label"><b>GeoCities page</b><i>1997</i></span></div>
-          <p>Tiled backgrounds, a guestbook, a webring and way too many GIFs.</p>
-        </li>
-        <li class="disk" style="--body: #b8392a">
-          <div class="disk__shell" aria-hidden="true"><span class="disk__shutter"></span><span class="disk__label"><b>Hardware</b><i>any year</i></span></div>
-          <p>A macropad with a rotary dial, a speaker in a cassette case, a little handheld you solder yourself.</p>
-        </li>
-      </ul>
-
-      <div class="randomizer">
-        <div class="randomizer__screen">
-          <span class="randomizer__k" id="ideaYear">RUN IDEAS.BAS · 1983</span>
-          <p class="randomizer__out" id="ideaOut" aria-live="polite">a weather app on a green-screen terminal</p>
+        <div class="idea-machine">
+          <p class="idea-machine__label">Still stuck? Press the button for a random idea:</p>
+          <div class="idea-machine__screen" aria-live="polite"><span id="ideaYear">It's 1983.</span> Make <span id="ideaOut">a weather app on a green-screen terminal</span>.</div>
+          <button class="btn95" id="ideaBtn" type="button">Gimme an idea</button>
         </div>
-        <button class="key key--big" id="ideaBtn" type="button">Another idea</button>
+        <p><a class="top" href="#top">[back to top]</a></p>
+      </section>
+
+      <hr />
+
+      <section id="shop">
+        <h2><span class="bullet" aria-hidden="true">►</span> The Shop</h2>
+        <div class="construction" role="note">
+          <span>UNDER CONSTRUCTION</span>
+        </div>
+        <p>The shop isn't finished yet! Every approved hour gets you <b>tapes</b>, and you'll spend them on stuff like this:</p>
+        <table class="shop">
+          <thead>
+            <tr><th></th><th>Item</th><th>Price</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><canvas class="px" data-px="handheld" aria-hidden="true"></canvas></td><td>Retro handhelds</td><td>??? tapes</td></tr>
+            <tr><td><canvas class="px" data-px="keyboard" aria-hidden="true"></canvas></td><td>Mechanical keyboards</td><td>??? tapes</td></tr>
+            <tr><td><canvas class="px" data-px="camera" aria-hidden="true"></canvas></td><td>Film cameras</td><td>??? tapes</td></tr>
+            <tr><td><canvas class="px" data-px="cassette" aria-hidden="true"></canvas></td><td>Cassette players</td><td>??? tapes</td></tr>
+            <tr><td><canvas class="px" data-px="star" aria-hidden="true"></canvas></td><td>Stickers</td><td>??? tapes</td></tr>
+            <tr><td><canvas class="px" data-px="mystery" aria-hidden="true"></canvas></td><td>...and more!</td><td>??? tapes</td></tr>
+          </tbody>
+        </table>
+        <p class="small">Prices coming soon. Check back!</p>
+        <p><a class="top" href="#top">[back to top]</a></p>
+      </section>
+
+      <hr />
+
+      <section id="faq">
+        <h2><span class="bullet" aria-hidden="true">►</span> FAQ (Frequently Asked Questions)</h2>
+        <ol class="faq-index">
+          <li><a href="#q1">Who can join?</a></li>
+          <li><a href="#q2">What counts as retro?</a></li>
+          <li><a href="#q3">Does it have to be a game?</a></li>
+          <li><a href="#q4">I've never coded before. Can I still do this?</a></li>
+          <li><a href="#q5">How do tapes work?</a></li>
+          <li><a href="#q6">How many projects can I make?</a></li>
+          <li><a href="#q7">Does school work count?</a></li>
+          <li><a href="#q8">Does it cost anything?</a></li>
+          <li><a href="#q9">When does it start?</a></li>
+          <li><a href="#q10">Is this legit? What's Hack Club?</a></li>
+        </ol>
+
+        <dl class="faq">
+          <dt id="q1">Q: Who can join?</dt>
+          <dd>A: Anyone from 13 to 18, anywhere in the world. You don't need to be in a Hack Club.</dd>
+          <dt id="q2">Q: What counts as retro?</dt>
+          <dd>A: Anything that feels like it's from the '70s to around 2000. It can be the look (pixels, beige plastic, old fonts), a limit you give yourself (4 colours, text only, a tiny file size), or actual old tech. Not sure? Ask on Slack.</dd>
+          <dt id="q3">Q: Does it have to be a game?</dt>
+          <dd>A: No! Websites, apps, command-line tools, music stuff and hardware all count.</dd>
+          <dt id="q4">Q: I've never coded before. Can I still do this?</dt>
+          <dd>A: Yes! A simple HTML page like this one is a totally fine first project, and people on the <a href="https://hackclub.com/slack">Hack Club Slack</a> are happy to help.</dd>
+          <dt id="q5">Q: How do tapes work?</dt>
+          <dd>A: Track your coding time with Hackatime. When you ship and your project gets approved, those hours turn into tapes you can spend in the shop.</dd>
+          <dt id="q6">Q: How many projects can I make?</dt>
+          <dd>A: As many as you want. Each one earns its own tapes.</dd>
+          <dt id="q7">Q: Does school work count?</dt>
+          <dd>A: No, it has to be your own personal project.</dd>
+          <dt id="q8">Q: Does it cost anything?</dt>
+          <dd>A: Nope, it's completely free.</dd>
+          <dt id="q9">Q: When does it start?</dt>
+          <dd>A: Soon! <a href="#guestbook">Sign the guestbook</a> and we'll let you know.</dd>
+          <dt id="q10">Q: Is this legit? What's Hack Club?</dt>
+          <dd>A: Yep! <a href="https://hackclub.com/">Hack Club</a> is a nonprofit and a big community of teenagers who make things. It has run programs like this before, including High Seas and Summer of Making.</dd>
+        </dl>
+        <p><a class="top" href="#top">[back to top]</a></p>
+      </section>
+
+      <hr />
+
+      <section id="guestbook" class="guestbook">
+        <h2>Sign our Guestbook!</h2>
+        <p>Signing the guestbook = RSVPing. We'll email you when Retroverse starts.</p>
+        <a class="btn95 btn95--big" href="#" data-rsvp>Sign the guestbook &amp; RSVP</a>
+      </section>
+
+    </main>
+
+    <!-- ===== sidebar ===== -->
+    <aside class="sidebar">
+      <div class="box">
+        <div class="box__title">Quick facts</div>
+        <ul class="facts">
+          <li><b>Who:</b> ages 13-18</li>
+          <li><b>Cost:</b> free!</li>
+          <li><b>Skill:</b> any</li>
+          <li><b>Era:</b> '70s - 2000</li>
+        </ul>
       </div>
-    </section>
 
-    <!-- ============ 4. SHOP ============ -->
-    <section class="chapter" id="shop">
-      <header class="chapter__head">
-        <span class="chapter__no">4</span>
-        <h2>Accessories catalog</h2>
-        <span class="chapter__page">p. 4</span>
-      </header>
-
-      <p class="chapter__intro">Every approved hour gets you tapes, and tapes buy real stuff. We're still filling the shelves, but it'll be things like this:</p>
-
-      <div class="catalog">
-        <article class="item"><canvas class="item__px" data-px="handheld" aria-hidden="true"></canvas><p class="item__no">No. 101</p><h3>Retro handhelds</h3><p class="item__price">??? tapes</p></article>
-        <article class="item"><canvas class="item__px" data-px="keyboard" aria-hidden="true"></canvas><p class="item__no">No. 102</p><h3>Mechanical keyboards</h3><p class="item__price">??? tapes</p></article>
-        <article class="item"><canvas class="item__px" data-px="camera" aria-hidden="true"></canvas><p class="item__no">No. 103</p><h3>Film cameras</h3><p class="item__price">??? tapes</p></article>
-        <article class="item"><canvas class="item__px" data-px="cassette" aria-hidden="true"></canvas><p class="item__no">No. 104</p><h3>Cassette players</h3><p class="item__price">??? tapes</p></article>
-        <article class="item"><canvas class="item__px" data-px="star" aria-hidden="true"></canvas><p class="item__no">No. 105</p><h3>Stickers</h3><p class="item__price">??? tapes</p></article>
-        <article class="item"><canvas class="item__px" data-px="mystery" aria-hidden="true"></canvas><p class="item__no">No. 106</p><h3>And more…</h3><p class="item__price">??? tapes</p></article>
+      <div class="box">
+        <div class="box__title">Guestbook</div>
+        <p>Want in? Sign the guestbook to RSVP!</p>
+        <a class="btn95" href="#guestbook">Sign it &raquo;</a>
       </div>
-      <p class="pen pen--shop">full catalog coming soon!</p>
-    </section>
 
-    <!-- ============ 5. FAQ ============ -->
-    <section class="chapter" id="faq">
-      <header class="chapter__head">
-        <span class="chapter__no">5</span>
-        <h2>Troubleshooting</h2>
-        <span class="chapter__page">p. 5</span>
-      </header>
-
-      <div class="faq">
-        <details>
-          <summary>Who can join?</summary>
-          <p>Anyone from 13 to 18, anywhere in the world. You don't need to be in a Hack Club.</p>
-        </details>
-        <details>
-          <summary>What counts as retro?</summary>
-          <p>Anything that feels like it's from the '70s to around 2000. It can be the look (pixels, beige plastic, old fonts), a limit you give yourself (4 colours, text only, tiny file size), or actual old tech. If you're not sure, ask on Slack.</p>
-        </details>
-        <details>
-          <summary>Does it have to be a game?</summary>
-          <p>No. Websites, apps, command-line tools, music stuff and hardware all count.</p>
-        </details>
-        <details>
-          <summary>I've never coded before. Can I still do this?</summary>
-          <p>Yes! A simple HTML page made to look like 1997 is a totally fine first project, and people on the Hack Club Slack are happy to help.</p>
-        </details>
-        <details>
-          <summary>How do tapes work?</summary>
-          <p>Track your coding time with Hackatime. When you ship and your project gets approved, those hours turn into tapes you can spend in the shop.</p>
-        </details>
-        <details>
-          <summary>How many projects can I make?</summary>
-          <p>As many as you want. Each one earns its own tapes.</p>
-        </details>
-        <details>
-          <summary>Does school work count?</summary>
-          <p>No, it has to be your own personal project.</p>
-        </details>
-        <details>
-          <summary>Is this free?</summary>
-          <p>Yes, completely.</p>
-        </details>
-        <details>
-          <summary>When does it start?</summary>
-          <p>Soon! RSVP and we'll let you know.</p>
-        </details>
-        <details>
-          <summary>Is this legit? What's Hack Club?</summary>
-          <p><a href="https://hackclub.com/" target="_blank" rel="noopener">Hack Club</a> is a nonprofit and a big community of teenagers who make things. It has run programs like this before, including High Seas and Summer of Making.</p>
-        </details>
+      <div class="box">
+        <div class="box__title">Cool links</div>
+        <ul class="links">
+          <li><a href="https://hackclub.com/">Hack Club</a></li>
+          <li><a href="https://hackclub.com/slack">Hack Club Slack</a></li>
+          <li><a href="https://hackatime.hackclub.com">Hackatime</a></li>
+          <li><a href="https://github.com/TheAbdullahSaleem/Retroverse">This site's code</a></li>
+        </ul>
       </div>
-    </section>
 
-    <!-- ============ REGISTRATION CARD ============ -->
-    <section class="register">
-      <p class="register__cut" aria-hidden="true">✂ cut along the line</p>
-      <div class="card">
-        <p class="card__kicker">Owner registration card</p>
-        <h2>Register your Retroverse</h2>
-        <p>RSVP and we'll email you the moment it starts.</p>
-        <a class="key key--red key--big" href="#" data-rsvp>RSVP <span aria-hidden="true">↵</span></a>
-        <p class="pen pen--card">do this first!</p>
-        <span class="stamp" aria-hidden="true">No postage<br />needed</span>
+      <div class="box">
+        <div class="box__title">Visit counter</div>
+        <p class="counter-label">You've been here</p>
+        <p class="counter" id="visits" aria-live="off">0001</p>
+        <p class="counter-label">times!</p>
       </div>
-    </section>
-  </main>
+    </aside>
+  </div>
 
+  <!-- ===== footer ===== -->
   <footer class="footer">
-    <p>Retroverse Owner's Manual · Rev 1.0 · Made by teenagers at <a href="https://hackclub.com/" target="_blank" rel="noopener">Hack Club</a></p>
-    <p><a href="https://github.com/TheAbdullahSaleem/Retroverse" target="_blank" rel="noopener">Source on GitHub</a></p>
-  </footer>
-
-  <!-- ============ TERMINAL ============ -->
-  <dialog class="term" id="term" aria-label="Terminal">
-    <div class="term__box">
-      <div class="term__bar">
-        <span>RV-87 TERMINAL</span>
-        <button class="term__close" type="button" id="termClose">Close ✕</button>
-      </div>
-      <div class="term__screen" id="termScreen">
-        <div class="term__out" id="termOut" aria-live="polite"></div>
-        <form class="term__line" id="termForm" autocomplete="off">
-          <label for="termIn">C:\&gt;</label>
-          <input id="termIn" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" enterkeyhint="go" />
-        </form>
-      </div>
+    <div class="badges" aria-hidden="true">
+      <span class="badge badge--a">BEST VIEWED<br />800 x 600</span>
+      <span class="badge badge--b">MADE WITH<br />NOTEPAD</span>
+      <span class="badge badge--c">HACK<br />CLUB</span>
+      <span class="badge badge--d">Y2K<br />READY</span>
     </div>
-  </dialog>
+    <p>Made by teenagers at <a href="https://hackclub.com/">Hack Club</a> &middot; <a href="#top">back to top</a></p>
+    <p class="small">Last updated: <span id="updated">recently</span></p>
+  </footer>
+</div>
 
-  <script src="script.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
