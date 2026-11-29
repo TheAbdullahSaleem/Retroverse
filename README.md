@@ -4,7 +4,7 @@ Make something that feels old, and we'll send you something old.
 
 Retroverse is a Hack Club YSWS (You Ship, We Ship) for teens. You build a project with an old-school vibe, ship it, and trade the hours you put in for real retro gear from the shop.
 
-This repo is the landing page. It's built to look like a real teenager's homepage from 1998: starry tiled background, WordArt title, a scrolling marquee, grey Windows 95 buttons, tables, an "under construction" sign and a guestbook (which is the RSVP). It only uses fonts that come with your computer, so there's nothing extra to load.
+This repo is the landing page. It uses photos of real old hardware, big type and plain HTML, CSS and JS.
 
 ## What counts as retro?
 
@@ -42,22 +42,29 @@ npx serve .
 ```
 index.html   the page
 styles.css   styling
-script.js    the idea button, checklist, visit counter and shop icons
-favicon.svg  the little star icon
+script.js    RSVP buttons and "pick one for me"
+img/         photos of the hardware
+favicon.svg  the orange R
 og.png       preview image for when the link gets shared
 references/  the moodboard we started from
 ```
 
 ## Before launch
 
-- Paste the RSVP link into `RSVP_URL` at the top of `script.js`. All the RSVP and "sign the guestbook" buttons use it. Until then they pop up a "not open yet" message.
-- Swap the shop placeholders for the real items.
-- Change "Soon!" in the FAQ to the actual start date.
+- Paste the RSVP link into `RSVP_URL` at the top of `script.js`. All the RSVP buttons use it. Until then they say RSVPs aren't open yet.
+- Replace the shop photos and names with the real items. The current ones are examples, not confirmed prizes.
+- Add the start date to the "When does it start?" question.
 - Once there's a real domain, change `og:image` in `index.html` to the full URL, otherwise most sites won't show the preview.
 
-## Fun stuff in the page
+## Photo credits
 
-- "Gimme an idea" drops a normal app into an old year, like "a to-do list on a pager".
-- The "before you ship" checklist remembers what you've ticked.
-- The visit counter only counts your own visits, it's saved in your browser.
-- "Last updated" shows when the page file was last changed, the classic way.
+Photos were resized, and some backgrounds cleaned or trimmed. The same credits are in the page footer, keep them there if you keep the photos.
+
+| File | Photo | Credit | Licence |
+| --- | --- | --- | --- |
+| img/computer.jpg | [Commodore 64](https://www.flickr.com/photos/14829735@N00/52816405092) | dullhunk | Public domain mark |
+| img/handheld.jpg | [Game Boy](https://www.rawpixel.com/image/6111533/photo-image-public-domain-vintage-technology) | rawpixel | CC0 |
+| img/instant.jpg | [Polaroid camera](https://www.rawpixel.com/image/6113744/photo-image-polaroid-frame-public-domain) | rawpixel | CC0 |
+| img/walkman.jpg | [Walkman](https://www.flickr.com/photos/40781985@N08/53387861781) | Norisa1 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| img/camera.jpg | [Kodak Pony 135](https://www.flickr.com/photos/7467877@N07/13625372544) | CapCase | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| img/floppy.jpg | [Floppy disk](https://www.flickr.com/photos/190213398@N06/51925161734) | 30pincom | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
