@@ -7,7 +7,9 @@
   --grey: #bdbab1;
   --frame: #000;   /* the screen edge */
   --shadow: #000;  /* drop shadows under windows and buttons */
-  --dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v1H0zM2 2h1v1H2z' fill='%23000'/%3E%3C/svg%3E");
+  /* the desktop pattern. Soft and chunky on purpose: one-pixel black dots flicker when scrolled */
+  --desk: #cdcac2;
+  --dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v2H0z' fill='%23a8a59b'/%3E%3C/svg%3E");
   --bezel: 10px;
   --bar: 46px;
   --text: "Baloo 2", "Trebuchet MS", sans-serif;
@@ -19,7 +21,8 @@
   --ink: #e9e5d8;
   --paper: #1b1a17;
   --grey: #3d3a33;
-  --dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v1H0zM2 2h1v1H2z' fill='%2359554b'/%3E%3C/svg%3E");
+  --desk: #1b1a17;
+  --dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v2H0z' fill='%233d3a32'/%3E%3C/svg%3E");
 }
 
 * { box-sizing: border-box; }
@@ -204,32 +207,10 @@ h1 {
 /* ---------- desktop pattern and windows ---------- */
 
 .desk {
-  position: relative;
-  padding: 98px 32px 0;
+  padding: 96px 32px 0;
+  border-top: 2px solid var(--ink);
   border-radius: 0 0 12px 12px;
-  background: var(--paper);
-  clip-path: inset(0 round 0 0 12px 12px);
-}
-/* One-pixel dots shimmer when they move, so they don't: they stay still on the
-   screen and the desk is the window you see them through. (background-attachment:
-   fixed would be shorter, but iPhones ignore it.) */
-.desk::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background: var(--dots);
-  pointer-events: none;
-}
-/* the line along the top, drawn here so the dots don't run over it */
-.desk::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: var(--ink);
+  background: var(--desk) var(--dots);
 }
 
 .win {
@@ -471,7 +452,7 @@ h1 {
   .quick ul { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: -64px; }
   .quick a { padding: 0 16px; }
 
-  .desk { padding: 102px 10px 0; }
+  .desk { padding: 100px 10px 0; }
   .win { margin-bottom: 40px; box-shadow: 4px 4px 0 var(--shadow); }
   .win__body { padding: 26px 16px 28px; }
 
