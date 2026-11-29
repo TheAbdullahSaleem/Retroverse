@@ -7,9 +7,7 @@
   --grey: #bdbab1;
   --frame: #000;   /* the screen edge */
   --shadow: #000;  /* drop shadows under windows and buttons */
-  /* the desktop pattern. Soft and chunky on purpose: one-pixel black dots flicker when scrolled */
-  --desk: #cdcac2;
-  --dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v2H0z' fill='%23a8a59b'/%3E%3C/svg%3E");
+  --dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v1H0zM2 2h1v1H2z' fill='%23000'/%3E%3C/svg%3E");
   --bezel: 10px;
   --bar: 46px;
   --text: "Baloo 2", "Trebuchet MS", sans-serif;
@@ -21,8 +19,7 @@
   --ink: #e9e5d8;
   --paper: #1b1a17;
   --grey: #3d3a33;
-  --desk: #1b1a17;
-  --dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v2H0z' fill='%233d3a32'/%3E%3C/svg%3E");
+  --dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v1H0zM2 2h1v1H2z' fill='%2359554b'/%3E%3C/svg%3E");
 }
 
 * { box-sizing: border-box; }
@@ -37,12 +34,23 @@ html {
 body {
   margin: 0;
   padding: var(--bezel);
-  background: var(--frame);
   color: var(--ink);
   font: 500 1.125rem/1.5 var(--text);
 }
 
-main { background: var(--paper); }
+/* Black one-pixel dots flicker if they move, so they never do. They are one layer
+   behind the whole page, held still by the graphics card (will-change). Anything
+   that shouldn't show them paints its own background over the top. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 var(--bezel);
+  z-index: -1;
+  background: var(--paper) var(--dots);
+  will-change: transform;
+}
+/* flow-root: end at the desk line, even though the quick links hang below it */
+.top { display: flow-root; background: var(--paper); }
 
 /* the black screen edge with rounded corners stays put while you scroll */
 .bezel {
@@ -210,7 +218,8 @@ h1 {
   padding: 96px 32px 0;
   border-top: 2px solid var(--ink);
   border-radius: 0 0 12px 12px;
-  background: var(--desk) var(--dots);
+  /* see-through, with the black screen edge round the sides and bottom */
+  box-shadow: 0 20px 0 20px var(--frame);
 }
 
 .win {
