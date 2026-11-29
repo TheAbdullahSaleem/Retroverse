@@ -4,6 +4,7 @@ Build something retro, get something retro.
 
 Retroverse is a Hack Club YSWS (You Ship, We Ship). You make something that feels like it's from another decade, ship it, and get retro gear for it.
 
+- Site: https://theabdullahsaleem.github.io/Retroverse/ (if it moves, update `og:url` and `og:image` in `index.html`)
 - RSVP: https://rsvp.soon.it/retroverse/
 - Slack channel: https://hackclub.enterprise.slack.com/archives/C0CMKPA6G2D
 
@@ -43,7 +44,6 @@ The dots are one pixel wide, so they flicker badly if they scroll. That is why t
 - Check the FAQ answers about age and cost against the official rules.
 - Swap the shop examples for the real items. They are not confirmed prizes.
 - Add the start date to "When does it start?".
-- Once there's a real domain, change `og:image` in `index.html` to the full URL, otherwise most sites won't show the preview.
 
 ## Photo credits
 
