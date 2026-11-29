@@ -204,10 +204,32 @@ h1 {
 /* ---------- desktop pattern and windows ---------- */
 
 .desk {
-  padding: 96px 32px 0;
-  border-top: 2px solid var(--ink);
+  position: relative;
+  padding: 98px 32px 0;
   border-radius: 0 0 12px 12px;
-  background: var(--paper) var(--dots);
+  background: var(--paper);
+  clip-path: inset(0 round 0 0 12px 12px);
+}
+/* One-pixel dots shimmer when they move, so they don't: they stay still on the
+   screen and the desk is the window you see them through. (background-attachment:
+   fixed would be shorter, but iPhones ignore it.) */
+.desk::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--dots);
+  pointer-events: none;
+}
+/* the line along the top, drawn here so the dots don't run over it */
+.desk::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--ink);
 }
 
 .win {
@@ -449,7 +471,7 @@ h1 {
   .quick ul { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: -64px; }
   .quick a { padding: 0 16px; }
 
-  .desk { padding: 100px 10px 0; }
+  .desk { padding: 102px 10px 0; }
   .win { margin-bottom: 40px; box-shadow: 4px 4px 0 var(--shadow); }
   .win__body { padding: 26px 16px 28px; }
 
