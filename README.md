@@ -1,6 +1,6 @@
 # Retroverse
 
-Old tech. New tricks.
+Build something retro, get something retro.
 
 Retroverse is a Hack Club YSWS (You Ship, We Ship). You make something that feels like it's from another decade, ship it, and get retro gear for it.
 
@@ -9,7 +9,7 @@ Retroverse is a Hack Club YSWS (You Ship, We Ship). You make something that feel
 
 ## The page
 
-It's dressed up as an old one-bit desktop: black screen edge, grey menu bar, striped windows, and photos dithered down to pure black and white. The mascot is a computer that picked up the phone, because the past called.
+It's dressed up as an old one-bit desktop: black screen edge, grey menu bar, striped windows, and photos dithered down to pure black and white. The mascot is a little computer that has just picked up the phone.
 
 Plain HTML, CSS and a little JavaScript. No build step and no backend. Open `index.html`, or run:
 
