@@ -15,6 +15,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Jersey+10&display=swap" rel="stylesheet">
+  <script>
+    // pick light or dark before anything is drawn, so a dark page never flashes white
+    (function () {
+      var saved;
+      try { saved = localStorage.getItem("retroverse-theme"); } catch (e) {}
+      var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    })();
+  </script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -31,104 +40,38 @@
     <a href="#shop">Shop</a>
     <a href="#faq">FAQ</a>
   </nav>
-  <a class="menubar__end wide-only" href="https://hackclub.enterprise.slack.com/archives/C0CMKPA6G2D" data-slack>Slack</a>
-  <a class="menubar__rsvp" href="https://rsvp.soon.it/retroverse/" data-rsvp>RSVP</a>
+  <a class="menubar__end wide-only" href="https://hackclub.enterprise.slack.com/archives/C0CMKPA6G2D" target="_blank" rel="noopener" data-slack>Slack</a>
+  <a class="menubar__rsvp" href="https://rsvp.soon.it/retroverse/" target="_blank" rel="noopener" data-rsvp>RSVP</a>
+  <button class="menubar__theme" type="button" id="theme" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 0h4v1h-4zM2 1h2v1h-2zM6 1h4v1h-4zM1 2h1v1h-1zM6 2h5v1h-5zM1 3h1v1h-1zM6 3h5v1h-5zM0 4h1v1h-1zM6 4h6v1h-6zM0 5h1v1h-1zM6 5h6v1h-6zM0 6h1v1h-1zM6 6h6v1h-6zM0 7h1v1h-1zM6 7h6v1h-6zM1 8h1v1h-1zM6 8h5v1h-5zM1 9h1v1h-1zM6 9h5v1h-5zM2 10h2v1h-2zM6 10h4v1h-4zM4 11h4v1h-4z"/></svg></button>
   <time class="menubar__clock" id="clock" aria-hidden="true"></time>
 </header>
 
 <main id="main">
 
   <section class="hero">
-    <a class="flag" href="https://hackclub.com/"><img src="https://assets.hackclub.com/flag-orpheus-top.svg" alt="Hack Club" width="112" height="63"></a>
+    <a class="flag" href="https://hackclub.com/" target="_blank" rel="noopener"><img src="https://assets.hackclub.com/flag-orpheus-top.svg" alt="Hack Club" width="112" height="63"></a>
     <div class="hero__words">
       <h1><span>Build something</span> <span>retro, get</span> <span>something retro.</span></h1>
-      <p>Retroverse is a <a href="https://hackclub.com/">Hack Club</a> YSWS. Make something that feels like it's from another decade, ship it, and get retro gear for it.</p>
+      <p>Retroverse is a <a href="https://hackclub.com/" target="_blank" rel="noopener">Hack Club</a> YSWS. Make something that feels like it's from another decade, ship it, and get retro gear for it.</p>
       <div class="actions">
-        <a class="btn btn--default" href="https://rsvp.soon.it/retroverse/" data-rsvp>RSVP</a>
-        <a class="btn" href="https://hackclub.enterprise.slack.com/archives/C0CMKPA6G2D" data-slack>Join us on Slack</a>
+        <a class="btn btn--default" href="https://rsvp.soon.it/retroverse/" target="_blank" rel="noopener" data-rsvp>RSVP</a>
+        <a class="btn" href="https://hackclub.enterprise.slack.com/archives/C0CMKPA6G2D" target="_blank" rel="noopener" data-slack>Join us on Slack</a>
       </div>
-      <p class="hint">Not on Hack Club Slack yet? <a href="https://hackclub.com/slack">Sign up first.</a></p>
+      <p class="hint">Not on Hack Club Slack yet? <a href="https://hackclub.com/slack" target="_blank" rel="noopener">Sign up first.</a></p>
     </div>
     <div class="hero__art">
-      <svg class="mascot" viewBox="0 0 460 400" role="img" aria-label="A friendly cartoon computer holding an old telephone handset">
-      <g fill="none" stroke="#000" stroke-width="5" stroke-linecap="round">
-      <path d="M60 62 48 44"/><path d="M84 52 82 30"/><path d="M41 84 22 76"/>
-      <circle cx="404" cy="40" r="9"/><circle cx="432" cy="72" r="5"/><circle cx="376" cy="18" r="4"/>
-      </g>
-      <ellipse cx="262" cy="374" rx="170" ry="11" fill="#c4c4c4"/>
-      <path d="M103.6 236.8 L107.0 245.3 L115.2 248.6 L119.3 245.8 L115.0 242.1 L106.3 242.9 L101.0 249.5 L103.4 257.6 L110.5 261.9 L115.3 260.4 L113.1 256.2 L105.4 254.6 L98.1 258.4 L96.6 266.1 L101.3 272.9 L107.5 274.8 L109.6 271.8 L105.2 267.6 L97.3 266.8 L91.1 271.3 L90.7 279.0 L95.3 285.2 L100.7 286.7 L102.1 283.4 L97.8 279.0 L90.2 277.7 L84.0 281.6 L82.7 288.8 L86.3 295.4 L91.5 297.8 L93.8 295.3 L91.0 290.6 L84.2 287.9 L77.2 289.7 L73.9 295.8 L75.4 303.0 L80.0 307.4 L83.9 307.2 L84.0 303.3 L79.6 299.0 L72.7 297.5 L66.8 300.5 L64.5 306.8 L66.5 313.3 L70.9 317.1 L74.5 316.8 L74.9 313.3 L71.3 309.1 L65.2 307.0 L59.1 308.5 L55.6 313.4 L55.7 319.6 L58.8 324.7 L63.0 326.9 L65.9 325.9 L65.9 322.6 L62.8 319.1 L57.6 317.1 L52.0 317.8 L48.0 321.2 L46.6 326.3 L48.1 331.5 L51.6 335.3 L55.6 336.8 L58.6 336.0 L59.5 333.6 L57.8 330.8 L54.1 328.8 L49.3 328.5 L44.7 330.4 L41.7 334.0 L40.9 338.6 L42.6 343.1 L46.3 346.3 L50.8 347.7 L54.9 347.0 L57.3 344.8 L57.2 342.2 L54.7 340.3 L50.6 340.3 L46.3 342.7 L46.3 342.7 L42.9 347.6 L42.8 353.4 L46.4 358.0 L52.0 359.7 L57.5 358.5 L60.9 355.3 L61.2 352.0 L58.7 350.4 L54.7 351.5 L51.2 355.5 L49.9 361.0 L51.6 366.2 L55.9 369.5 L61.5 369.6 L66.5 366.9 L69.3 362.6 L69.3 358.7 L66.8 357.1 L63.6 358.8 L61.4 363.5 L61.8 369.4 L65.2 374.2 L70.7 375.9 L76.4 373.8 L80.1 369.0 L80.8 363.6 L78.7 360.5 L75.6 361.4 L73.8 365.9 L75.0 372.1 L79.5 376.8 L85.8 377.5 L91.2 373.8 L93.5 367.5 L92.3 362.2 L89.0 360.7 L86.6 364.1 L87.5 370.2 L92.2 375.5 L98.9 376.5 L104.5 372.4 L106.3 365.5 L104.3 359.9 L100.7 358.9 L99.0 363.0 L101.5 369.3 L107.7 373.3 L114.7 372.0 L118.7 365.8 L118.0 358.5 L114.3 354.8 L111.2 356.7 L112.2 362.4 L117.8 367.6 L125.2 367.9 L130.3 362.6 L130.5 354.9 L126.8 349.7 L122.9 350.1 L123.0 355.1 L128.1 360.4 L135.7 361.4 L141.3 356.7 L141.9 348.9 L138.0 343.0 L133.6 342.6 L133.0 346.9 L137.9 352.0 L145.6 353.2 L151.5 348.7 L152.1 341.0 L147.9 334.8 L142.9 333.8 L141.8 337.6 L146.4 342.3 L154.1 343.3 L160.2 338.9 L160.8 331.3 L156.2 325.1 L150.7 323.7" fill="none" stroke="#000" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
-      <path d="M216 268h96l12 30H204z" fill="#c4c4c4" stroke="#000" stroke-width="6" stroke-linejoin="round"/>
-      <rect x="176" y="52" width="222" height="224" rx="30" fill="#000"/>
-      <rect x="154" y="46" width="218" height="232" rx="28" fill="#fff" stroke="#000" stroke-width="7"/>
-      <path d="M386 92v130" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
-      <rect x="176" y="68" width="174" height="152" rx="22" fill="#000"/>
-      <rect x="189" y="81" width="148" height="126" rx="13" fill="#fff"/>
-      <path d="M199 104q2-13 18-13" fill="none" stroke="#c4c4c4" stroke-width="6" stroke-linecap="round"/>
-      <g class="eyes">
-      <g class="eye"><ellipse cx="238" cy="130" rx="10" ry="15" fill="#000"/><circle cx="241" cy="124" r="3.5" fill="#fff"/></g>
-      <g class="eye"><ellipse cx="290" cy="130" rx="10" ry="15" fill="#000"/><circle cx="293" cy="124" r="3.5" fill="#fff"/></g>
-      </g>
-      <path d="M232 164q32 36 64 0z" fill="#000" stroke="#000" stroke-width="5" stroke-linejoin="round"/>
-      <path d="M250 177q14-8 28 0-14 11-28 0z" fill="#fff"/>
-      <g stroke="#000" stroke-width="3.5" stroke-linecap="round"><path d="M207 158l-6 9M217 159l-6 9M317 158l-6 9M327 159l-6 9"/></g>
-      <rect x="180" y="235" width="5" height="5" fill="#000"/>
-      <rect x="185" y="235" width="5" height="5" fill="#000"/>
-      <rect x="190" y="235" width="5" height="5" fill="#000"/>
-      <rect x="195" y="235" width="5" height="5" fill="#000"/>
-      <rect x="180" y="240" width="5" height="5" fill="#000"/>
-      <rect x="200" y="240" width="5" height="5" fill="#000"/>
-      <rect x="180" y="245" width="5" height="5" fill="#000"/>
-      <rect x="185" y="245" width="5" height="5" fill="#000"/>
-      <rect x="190" y="245" width="5" height="5" fill="#000"/>
-      <rect x="195" y="245" width="5" height="5" fill="#000"/>
-      <rect x="180" y="250" width="5" height="5" fill="#000"/>
-      <rect x="190" y="250" width="5" height="5" fill="#000"/>
-      <rect x="180" y="255" width="5" height="5" fill="#000"/>
-      <rect x="195" y="255" width="5" height="5" fill="#000"/>
-      <rect x="180" y="260" width="5" height="5" fill="#000"/>
-      <rect x="200" y="260" width="5" height="5" fill="#000"/>
-      <rect x="270" y="244" width="78" height="9" rx="3" fill="#000"/>
-      <rect x="270" y="261" width="12" height="6" fill="#000"/>
-      <path d="M158 308h214l34 46H128z" fill="#fff" stroke="#000" stroke-width="6" stroke-linejoin="round"/>
-      <path d="M128 354h278v14H128z" fill="#000" stroke="#000" stroke-width="6" stroke-linejoin="round"/>
-      <polygon points="168.2,315.0 180.2,315.0 176.5,322.2 164.0,322.2" fill="#000"/>
-      <polygon points="185.8,315.0 197.8,315.0 194.9,322.2 182.4,322.2" fill="#000"/>
-      <polygon points="203.4,315.0 215.4,315.0 213.3,322.2 200.8,322.2" fill="#000"/>
-      <polygon points="221.0,315.0 233.0,315.0 231.8,322.2 219.2,322.2" fill="#000"/>
-      <polygon points="238.7,315.0 250.6,315.0 250.2,322.2 237.7,322.2" fill="#000"/>
-      <polygon points="256.3,315.0 268.3,315.0 268.6,322.2 256.1,322.2" fill="#000"/>
-      <polygon points="273.9,315.0 285.9,315.0 287.0,322.2 274.5,322.2" fill="#000"/>
-      <polygon points="291.5,315.0 303.5,315.0 305.4,322.2 292.9,322.2" fill="#000"/>
-      <polygon points="309.2,315.0 321.1,315.0 323.9,322.2 311.3,322.2" fill="#000"/>
-      <polygon points="326.8,315.0 338.8,315.0 342.3,322.2 329.7,322.2" fill="#000"/>
-      <polygon points="344.4,315.0 356.4,315.0 360.7,322.2 348.2,322.2" fill="#000"/>
-      <polygon points="167.0,327.0 180.8,327.0 177.4,334.2 163.0,334.2" fill="#000"/>
-      <polygon points="187.2,327.0 201.0,327.0 198.5,334.2 184.1,334.2" fill="#000"/>
-      <polygon points="207.5,327.0 221.3,327.0 219.6,334.2 205.2,334.2" fill="#000"/>
-      <polygon points="227.8,327.0 241.5,327.0 240.7,334.2 226.4,334.2" fill="#000"/>
-      <polygon points="248.0,327.0 261.8,327.0 261.8,334.2 247.5,334.2" fill="#000"/>
-      <polygon points="268.3,327.0 282.1,327.0 283.0,334.2 268.6,334.2" fill="#000"/>
-      <polygon points="288.6,327.0 302.3,327.0 304.1,334.2 289.7,334.2" fill="#000"/>
-      <polygon points="308.8,327.0 322.6,327.0 325.2,334.2 310.8,334.2" fill="#000"/>
-      <polygon points="329.1,327.0 342.9,327.0 346.3,334.2 331.9,334.2" fill="#000"/>
-      <polygon points="349.4,327.0 363.1,327.0 367.4,334.2 353.1,334.2" fill="#000"/>
-      <polygon points="156.2,339.8 178.6,339.8 175.4,347.0 152.1,347.0" fill="#000"/>
-      <polygon points="196.0,339.8 325.5,339.8 328.0,347.0 193.5,347.0" fill="#c4c4c4" stroke="#000" stroke-width="3"/>
-      <polygon points="345.4,339.8 375.2,339.8 379.7,347.0 348.7,347.0" fill="#000"/>
-      <path d="M110 92C70 110 70 194 110 222" fill="none" stroke="#000" stroke-width="30" stroke-linecap="round"/>
-      <rect x="88" y="68" width="62" height="40" rx="17" transform="rotate(-24 119 88)" fill="#000"/>
-      <rect x="88" y="206" width="62" height="40" rx="17" transform="rotate(24 119 226)" fill="#000"/>
-      <path d="M103 103C82 120 78 140 79 152" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
-      <path d="M128 74q12 1 16 9M128 239q12-2 16-9" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
-      <path d="M163 196C134 206 108 194 92 160" fill="none" stroke="#000" stroke-width="27" stroke-linecap="round"/>
-      <path d="M163 196C134 206 108 194 92 160" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round"/>
-      <circle cx="164" cy="196" r="13" fill="#000"/>
-      <rect x="84" y="171" width="38" height="17" rx="5" transform="rotate(-32 103 180)" fill="#c4c4c4" stroke="#000" stroke-width="5"/>
-      <path d="M64 128q-12 34 12 46 22 8 36-8 6-12-2-36z" fill="#fff" stroke="#000" stroke-width="5" stroke-linejoin="round"/>
-      <rect x="57" y="118" width="46" height="18" rx="9" fill="#fff" stroke="#000" stroke-width="5"/>
-      <rect x="59" y="134" width="43" height="18" rx="9" fill="#fff" stroke="#000" stroke-width="5"/>
-      <rect x="61" y="150" width="40" height="18" rx="9" fill="#fff" stroke="#000" stroke-width="5"/>
-      <path d="M100 152q2-18 15-21 11 0 8 13l-9 18" fill="#fff" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+      <svg class="mascot" viewBox="0 0 154 134" shape-rendering="crispEdges" role="img" aria-label="A friendly cartoon computer holding an old telephone handset">
+      <path fill="#c4c4c4" d="M70 29h3v1h-3zM68 30h5v1h-5zM67 31h4v1h-4zM66 32h3v1h-3zM66 33h2v1h-2zM65 34h2v1h-2zM66 35h1v1h-1zM37 56h2v1h-2zM36 57h3v1h-3zM35 58h4v1h-4zM32 59h6v1h-6zM30 60h7v1h-7zM29 61h6v1h-6zM29 62h5v1h-5zM30 63h2v1h-2zM71 94h34v2h-34zM70 96h36v2h-36zM40 123h2v1h-2zM136 123h5v1h-5zM32 124h1v1h-1zM39 124h105v1h-105zM34 125h108v1h-108zM39 126h97v1h-97zM53 127h69v1h-69z"/>
+      <path fill="#fff" d="M57 17h62v1h-62zM55 18h65v1h-65zM54 19h67v1h-67zM54 20h68v1h-68zM53 21h69v2h-69zM53 23h10v1h-10zM113 23h10v1h-10zM42 24h3v1h-3zM53 24h8v1h-8zM114 24h9v1h-9zM43 25h4v1h-4zM53 25h7v2h-7zM115 25h8v1h-8zM46 26h2v1h-2zM116 26h7v2h-7zM47 27h2v1h-2zM53 27h6v34h-6zM65 27h45v1h-45zM64 28h47v1h-47zM117 28h6v40h-6zM63 29h7v1h-7zM73 29h39v2h-39zM63 30h5v1h-5zM128 30h1v45h-1zM63 31h4v1h-4zM71 31h41v1h-41zM63 32h3v2h-3zM69 32h43v1h-43zM68 33h44v1h-44zM33 34h2v1h-2zM63 34h2v1h-2zM67 34h45v2h-45zM32 35h2v1h-2zM63 35h3v1h-3zM31 36h2v1h-2zM63 36h49v31h-49zM30 37h2v1h-2zM21 40h11v1h-11zM20 41h13v3h-13zM37 45h3v1h-3zM21 46h12v3h-12zM36 46h4v1h-4zM35 47h5v2h-5zM34 49h5v2h-5zM22 51h10v1h-10zM34 51h4v1h-4zM21 52h12v2h-12zM35 52h3v1h-3zM35 53h2v1h-2zM22 54h10v1h-10zM34 54h3v1h-3zM34 55h2v1h-2zM32 56h3v1h-3zM27 57h6v1h-6zM39 61h1v1h-1zM57 61h2v1h-2zM37 62h5v1h-5zM58 62h1v1h-1zM35 63h9v1h-9zM36 64h14v1h-14zM37 65h13v1h-13zM39 66h11v1h-11zM41 67h10v1h-10zM64 67h47v1h-47zM44 68h7v1h-7zM58 68h1v1h-1zM65 68h45v1h-45zM116 68h7v2h-7zM56 69h4v1h-4zM53 70h7v1h-7zM115 70h8v1h-8zM53 71h8v1h-8zM114 71h9v1h-9zM53 72h10v1h-10zM113 72h10v1h-10zM53 73h70v8h-70zM47 76h2v1h-2zM46 77h2v1h-2zM44 78h3v1h-3zM42 79h4v1h-4zM53 81h37v3h-37zM116 81h7v3h-7zM53 84h70v1h-70zM53 85h69v2h-69zM54 87h36v2h-36zM94 87h28v1h-28zM94 88h27v1h-27zM55 89h65v1h-65zM57 90h62v1h-62zM53 104h71v1h-71zM52 105h73v1h-73zM51 106h75v2h-75zM50 108h77v1h-77zM49 109h79v1h-79zM49 110h80v1h-80zM48 111h81v1h-81zM48 112h82v1h-82zM47 113h84v1h-84zM46 114h85v1h-85zM46 115h86v1h-86zM45 116h88v1h-88z"/>
+      <path fill="#000" d="M58 14h60v1h-60zM55 15h65v1h-65zM54 16h67v1h-67zM53 17h4v1h-4zM119 17h6v1h-6zM52 18h3v1h-3zM120 18h7v1h-7zM51 19h3v2h-3zM121 19h8v1h-8zM122 20h8v1h-8zM41 21h5v1h-5zM51 21h2v1h-2zM122 21h9v2h-9zM38 22h10v1h-10zM50 22h3v4h-3zM36 23h12v1h-12zM63 23h50v1h-50zM123 23h9v2h-9zM34 24h8v1h-8zM45 24h4v1h-4zM61 24h53v1h-53zM32 25h11v1h-11zM47 25h2v1h-2zM60 25h55v1h-55zM123 25h10v5h-10zM31 26h15v1h-15zM48 26h5v1h-5zM60 26h56v1h-56zM30 27h17v1h-17zM49 27h4v1h-4zM59 27h6v1h-6zM110 27h6v1h-6zM30 28h23v1h-23zM59 28h5v1h-5zM111 28h6v1h-6zM29 29h24v2h-24zM59 29h4v34h-4zM112 29h5v38h-5zM123 30h5v45h-5zM129 30h4v45h-4zM28 31h21v1h-21zM50 31h3v30h-3zM27 32h21v1h-21zM26 33h21v1h-21zM26 34h7v1h-7zM35 34h10v1h-10zM25 35h7v1h-7zM34 35h8v1h-8zM25 36h6v1h-6zM33 36h7v1h-7zM24 37h6v1h-6zM32 37h6v1h-6zM21 38h14v1h-14zM19 39h15v1h-15zM19 40h2v1h-2zM32 40h3v1h-3zM18 41h2v3h-2zM33 41h2v1h-2zM33 42h4v1h-4zM33 43h8v1h-8zM19 44h23v1h-23zM19 45h18v1h-18zM40 45h2v4h-2zM19 46h2v3h-2zM33 46h3v1h-3zM33 47h2v2h-2zM19 49h15v2h-15zM39 49h2v2h-2zM19 51h3v1h-3zM32 51h2v1h-2zM38 51h2v2h-2zM19 52h2v2h-2zM33 52h2v2h-2zM37 53h2v2h-2zM20 54h2v1h-2zM32 54h2v1h-2zM20 55h14v1h-14zM36 55h4v1h-4zM22 56h10v1h-10zM35 56h2v1h-2zM39 56h2v3h-2zM22 57h5v1h-5zM33 57h3v1h-3zM22 58h13v1h-13zM22 59h10v1h-10zM38 59h3v1h-3zM23 60h7v1h-7zM37 60h5v1h-5zM23 61h6v2h-6zM35 61h4v1h-4zM40 61h5v1h-5zM50 61h7v1h-7zM34 62h3v1h-3zM42 62h16v1h-16zM24 63h6v1h-6zM32 63h3v1h-3zM44 63h19v1h-19zM24 64h12v1h-12zM50 64h13v3h-13zM24 65h13v1h-13zM25 66h14v1h-14zM25 67h16v1h-16zM51 67h13v1h-13zM111 67h6v1h-6zM26 68h18v1h-18zM51 68h7v1h-7zM59 68h6v1h-6zM110 68h6v1h-6zM26 69h30v1h-30zM60 69h56v1h-56zM27 70h26v1h-26zM60 70h55v1h-55zM27 71h20v1h-20zM50 71h3v3h-3zM61 71h53v1h-53zM28 72h21v1h-21zM63 72h50v1h-50zM29 73h20v1h-20zM29 74h24v2h-24zM123 75h10v9h-10zM30 76h17v1h-17zM49 76h4v1h-4zM30 77h16v1h-16zM48 77h5v1h-5zM31 78h13v1h-13zM47 78h6v1h-6zM33 79h9v1h-9zM46 79h3v1h-3zM50 79h3v7h-3zM34 80h15v1h-15zM34 81h14v1h-14zM90 81h26v3h-26zM33 82h14v1h-14zM33 83h2v1h-2zM38 83h1v1h-1zM42 83h4v1h-4zM33 84h4v1h-4zM123 84h9v1h-9zM32 85h7v2h-7zM122 85h10v2h-10zM51 86h2v1h-2zM32 87h1v1h-1zM36 87h3v1h-3zM51 87h3v2h-3zM90 87h4v2h-4zM122 87h9v1h-9zM31 88h4v1h-4zM121 88h9v1h-9zM30 89h7v2h-7zM52 89h3v1h-3zM120 89h9v1h-9zM53 90h4v1h-4zM119 90h9v1h-9zM29 91h2v1h-2zM33 91h4v1h-4zM54 91h72v1h-72zM29 92h4v1h-4zM55 92h65v1h-65zM27 93h7v1h-7zM58 93h60v1h-60zM27 94h2v2h-2zM30 94h5v1h-5zM69 94h2v1h-2zM105 94h2v1h-2zM31 95h3v1h-3zM68 95h3v1h-3zM105 95h3v1h-3zM25 96h6v1h-6zM68 96h2v2h-2zM106 96h2v2h-2zM24 97h2v2h-2zM27 97h5v1h-5zM28 98h4v1h-4zM67 98h42v2h-42zM22 99h5v1h-5zM29 99h2v1h-2zM21 100h2v2h-2zM24 100h4v1h-4zM25 101h4v1h-4zM19 102h5v1h-5zM26 102h3v1h-3zM52 102h73v1h-73zM18 103h2v2h-2zM21 103h4v1h-4zM51 103h75v1h-75zM21 104h5v1h-5zM50 104h3v1h-3zM124 104h3v1h-3zM17 105h4v1h-4zM22 105h4v1h-4zM50 105h2v1h-2zM125 105h2v1h-2zM16 106h6v1h-6zM49 106h2v1h-2zM126 106h2v1h-2zM15 107h2v2h-2zM18 107h2v1h-2zM21 107h2v1h-2zM48 107h3v1h-3zM126 107h3v1h-3zM19 108h4v1h-4zM48 108h2v1h-2zM127 108h3v1h-3zM14 109h8v1h-8zM47 109h2v1h-2zM128 109h2v1h-2zM14 110h6v1h-6zM46 110h3v1h-3zM129 110h2v1h-2zM13 111h2v2h-2zM16 111h5v1h-5zM46 111h2v1h-2zM129 111h3v1h-3zM17 112h3v1h-3zM45 112h3v1h-3zM130 112h3v1h-3zM13 113h7v1h-7zM44 113h3v1h-3zM131 113h2v1h-2zM13 114h4v1h-4zM18 114h2v1h-2zM44 114h2v1h-2zM131 114h3v1h-3zM14 115h6v1h-6zM43 115h3v1h-3zM132 115h3v1h-3zM13 116h2v2h-2zM16 116h5v1h-5zM40 116h5v1h-5zM133 116h3v1h-3zM17 117h4v1h-4zM40 117h96v2h-96zM14 118h4v1h-4zM19 118h4v1h-4zM36 118h3v1h-3zM15 119h9v1h-9zM33 119h2v1h-2zM36 119h4v1h-4zM41 119h95v1h-95zM16 120h2v2h-2zM20 120h7v1h-7zM28 120h3v1h-3zM32 120h4v1h-4zM37 120h3v2h-3zM42 120h94v1h-94zM20 121h16v1h-16zM41 121h95v1h-95zM17 122h6v1h-6zM24 122h8v1h-8zM33 122h3v1h-3zM38 122h98v1h-98zM18 123h4v1h-4zM24 123h3v1h-3zM28 123h4v1h-4zM33 123h7v1h-7zM42 123h94v1h-94zM21 124h6v1h-6zM29 124h3v1h-3zM33 124h6v1h-6zM22 125h12v1h-12zM27 126h2v1h-2z"/>
+      <path fill="#000" d="M60 78h8v2h-8zM60 80h2v2h-2zM68 80h2v2h-2zM60 82h8v2h-8zM60 84h2v6h-2zM64 84h2v2h-2zM66 86h2v2h-2zM68 88h2v2h-2z"/>
+      <path fill="#000" d="M77 54h22v2h-22zM78 56h20v1h-20zM79 57h18v1h-18zM80 58h6v1h-6zM90 58h6v1h-6zM81 59h3v1h-3zM92 59h3v1h-3zM82 60h3v1h-3zM91 60h3v1h-3zM85 61h6v1h-6z"/>
+      <path fill="#fff" d="M86 58h4v1h-4zM84 59h8v1h-8zM85 60h6v1h-6z"/>
+      <path fill="#000" d="M69 53h1v1h-1zM73 53h1v1h-1zM68 54h1v1h-1zM72 54h1v1h-1zM67 55h1v1h-1zM71 55h1v1h-1zM105 53h1v1h-1zM109 53h1v1h-1zM104 54h1v1h-1zM108 54h1v1h-1zM103 55h1v1h-1zM107 55h1v1h-1z"/>
+      <path fill="#000" d="M16 15h2v2h-2zM17 17h2v1h-2zM18 18h2v2h-2zM19 20h2v1h-2zM20 21h2v1h-2zM27 10h2v4h-2zM28 14h2v3h-2zM7 24h2v1h-2zM7 25h4v1h-4zM9 26h4v1h-4zM11 27h4v1h-4zM13 28h2v1h-2zM133 9h4v1h-4zM132 10h6v1h-6zM131 11h2v4h-2zM137 11h2v4h-2zM132 15h6v1h-6zM133 16h4v1h-4zM142 21h4v1h-4zM141 22h2v1h-2zM145 22h2v1h-2zM141 23h1v2h-1zM146 23h1v2h-1zM141 25h2v1h-2zM145 25h2v1h-2zM142 26h4v1h-4zM124 4h3v1h-3zM123 5h2v1h-2zM126 5h2v1h-2zM123 6h1v1h-1zM127 6h1v1h-1zM123 7h2v1h-2zM126 7h2v1h-2zM124 8h3v1h-3zM56 105h4v2h-4zM62 105h4v2h-4zM68 105h4v2h-4zM74 105h4v2h-4zM80 105h4v2h-4zM86 105h4v2h-4zM92 105h4v2h-4zM98 105h4v2h-4zM104 105h4v2h-4zM110 105h4v2h-4zM116 105h4v2h-4zM54 109h5v2h-5zM61 109h5v2h-5zM68 109h5v2h-5zM75 109h5v2h-5zM82 109h5v2h-5zM89 109h5v2h-5zM96 109h5v2h-5zM103 109h5v2h-5zM110 109h5v2h-5zM117 109h5v2h-5zM52 113h7v2h-7zM117 113h8v2h-8zM65 112h46v1h-46zM65 113h1v2h-1zM110 113h1v2h-1zM65 115h46v1h-46z"/>
+      <path fill="#c4c4c4" d="M66 113h44v2h-44z"/>
+      <g class="eye"><path class="eye__white" fill="#fff" d="M77 37h5v1h-5zM76 38h7v1h-7zM75 39h9v8h-9zM76 47h7v1h-7zM77 48h5v1h-5z"/><path fill="#000" d="M77 36h5v1h-5zM76 37h1v1h-1zM82 37h1v1h-1zM75 38h1v1h-1zM83 38h1v1h-1zM74 39h1v8h-1zM84 39h1v8h-1zM75 47h1v1h-1zM83 47h1v1h-1zM76 48h1v1h-1zM82 48h1v1h-1zM77 49h5v1h-5z"/><g class="pupil"><path fill="#000" d="M78 39h3v1h-3zM77 40h2v2h-2zM81 40h1v2h-1zM77 42h5v3h-5zM78 45h3v1h-3z"/><path fill="#fff" d="M79 40h2v2h-2z"/></g></g>
+      <g class="eye"><path class="eye__white" fill="#fff" d="M95 37h5v1h-5zM94 38h7v1h-7zM93 39h9v8h-9zM94 47h7v1h-7zM95 48h5v1h-5z"/><path fill="#000" d="M95 36h5v1h-5zM94 37h1v1h-1zM100 37h1v1h-1zM93 38h1v1h-1zM101 38h1v1h-1zM92 39h1v8h-1zM102 39h1v8h-1zM93 47h1v1h-1zM101 47h1v1h-1zM94 48h1v1h-1zM100 48h1v1h-1zM95 49h5v1h-5z"/><g class="pupil"><path fill="#000" d="M96 39h3v1h-3zM95 40h2v2h-2zM99 40h1v2h-1zM95 42h5v3h-5zM96 45h3v1h-3z"/><path fill="#fff" d="M97 40h2v2h-2z"/></g></g>
       </svg>
     </div>
   </section>
@@ -136,8 +79,8 @@
   <section class="quick" aria-labelledby="quick-title">
     <h2 id="quick-title">Quick links</h2>
     <ul>
-      <li><a href="https://rsvp.soon.it/retroverse/" data-rsvp>RSVP <span aria-hidden="true">&#8599;&#xFE0E;</span></a></li>
-      <li><a href="https://hackclub.enterprise.slack.com/archives/C0CMKPA6G2D" data-slack>Slack <span aria-hidden="true">&#8599;&#xFE0E;</span></a></li>
+      <li><a href="https://rsvp.soon.it/retroverse/" target="_blank" rel="noopener" data-rsvp>RSVP <span aria-hidden="true">&#8599;&#xFE0E;</span></a></li>
+      <li><a href="https://hackclub.enterprise.slack.com/archives/C0CMKPA6G2D" target="_blank" rel="noopener" data-slack>Slack <span aria-hidden="true">&#8599;&#xFE0E;</span></a></li>
       <li><a href="#ideas">Ideas <span aria-hidden="true">&#8595;&#xFE0E;</span></a></li>
       <li><a href="#shop">Shop <span aria-hidden="true">&#8595;&#xFE0E;</span></a></li>
     </ul>
@@ -283,23 +226,23 @@
           <h2 id="rsvp-title">Are you in?</h2>
           <p>RSVP so you hear when Retroverse opens. Questions go in the Slack channel.</p>
           <div class="actions">
-            <a class="btn" href="https://hackclub.enterprise.slack.com/archives/C0CMKPA6G2D" data-slack>Ask on Slack</a>
-            <a class="btn btn--default" href="https://rsvp.soon.it/retroverse/" data-rsvp>RSVP</a>
+            <a class="btn" href="https://hackclub.enterprise.slack.com/archives/C0CMKPA6G2D" target="_blank" rel="noopener" data-slack>Ask on Slack</a>
+            <a class="btn btn--default" href="https://rsvp.soon.it/retroverse/" target="_blank" rel="noopener" data-rsvp>RSVP</a>
           </div>
         </div>
       </div>
     </section>
 
     <footer class="footer">
-      <p>Retroverse is a <a href="https://hackclub.com/">Hack Club</a> YSWS. <a href="https://github.com/TheAbdullahSaleem/Retroverse">Source code</a></p>
+      <p>Retroverse is a <a href="https://hackclub.com/" target="_blank" rel="noopener">Hack Club</a> YSWS. <a href="https://github.com/TheAbdullahSaleem/Retroverse" target="_blank" rel="noopener">Source code</a></p>
       <p class="credits">
         Photos, cut out and dithered to black and white:
-        <a href="https://www.flickr.com/photos/14829735@N00/52816405092">computer</a> by dullhunk, public domain;
-        <a href="https://www.rawpixel.com/image/6111533/photo-image-public-domain-vintage-technology">handheld</a> and
-        <a href="https://www.rawpixel.com/image/6113744/photo-image-polaroid-frame-public-domain">instant camera</a> from rawpixel, CC0;
-        <a href="https://www.flickr.com/photos/40781985@N08/53387861781">cassette player</a> by Norisa1 and
-        <a href="https://www.flickr.com/photos/7467877@N07/13625372544">film camera</a> by CapCase,
-        <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.
+        <a href="https://www.flickr.com/photos/14829735@N00/52816405092" target="_blank" rel="noopener">computer</a> by dullhunk, public domain;
+        <a href="https://www.rawpixel.com/image/6111533/photo-image-public-domain-vintage-technology" target="_blank" rel="noopener">handheld</a> and
+        <a href="https://www.rawpixel.com/image/6113744/photo-image-polaroid-frame-public-domain" target="_blank" rel="noopener">instant camera</a> from rawpixel, CC0;
+        <a href="https://www.flickr.com/photos/40781985@N08/53387861781" target="_blank" rel="noopener">cassette player</a> by Norisa1 and
+        <a href="https://www.flickr.com/photos/7467877@N07/13625372544" target="_blank" rel="noopener">film camera</a> by CapCase,
+        <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>.
         Product names belong to their owners, who are not involved with this program.
       </p>
     </footer>

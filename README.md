@@ -9,7 +9,7 @@ Retroverse is a Hack Club YSWS (You Ship, We Ship). You make something that feel
 
 ## The page
 
-It's dressed up as an old one-bit desktop: black screen edge, grey menu bar, striped windows, and photos dithered down to pure black and white. The mascot is a little computer that has just picked up the phone.
+It's dressed up as an old one-bit desktop: black screen edge, grey menu bar, striped windows, and photos dithered down to pure black and white. The mascot is a little computer that has just picked up the phone. There's a dark mode too: it follows your device until you press the half-filled circle in the menu bar, then remembers what you picked.
 
 Plain HTML, CSS and a little JavaScript. No build step and no backend. Open `index.html`, or run:
 
@@ -22,7 +22,7 @@ npx serve .
 ```
 index.html    the whole page, mascot and pixel icons included
 styles.css    styling
-script.js     the two links, the menu clock, the ideas window, the mascot's eyes
+script.js     the two links, light and dark, the menu clock, the ideas window, the mascot's pupils
 img/*.png     dithered pictures the page shows
 img/*.jpg     the photos they were made from
 favicon.svg   the mascot's face, 16 by 16
